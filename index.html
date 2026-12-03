@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F5F8F7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>CareTag AR — Kenali cara merawat pakaian</title>
+</head>
+<body>
+  <main id="app" class="shell">
+    <section id="home" class="home" aria-labelledby="homeTitle">
+      <div class="wordmark"><span class="brand-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></span> CareTag <span>AR</span></div>
+      <div class="hero" aria-hidden="true">
+        <div class="hero-tag"><span>CareTag AR</span><img src="/markers/ct001.svg" alt=""><div class="hero-icons"><img src="/catalog/svg/core/washing/wash-hand.svg" alt=""><img src="/catalog/svg/core/bleaching/bleach-do-not.svg" alt=""><img src="/catalog/svg/core/drying/dry-flat.svg" alt=""></div></div>
+        <div class="hero-float"><img src="/catalog/svg/core/washing/wash-hand.svg" alt=""><small>Pencucian</small></div>
+      </div>
+      <span class="eyebrow">Pindai · Kunci · Baca</span>
+      <h1 id="homeTitle">Kenali cara merawat pakaian.</h1>
+      <p>Pindai CareTag khusus, kunci, lalu geser petunjuk perawatan satu per satu. Atau pelajari simbol langsung dari panduan tanpa kamera.</p>
+      <button id="start" class="primary"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4M7 12h10"/></svg> Mulai pindai</button>
+      <a id="guideLink" class="secondary guide-link" href="/guide.html"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6.5A6 6 0 0 0 4 4.8V19a7 7 0 0 1 8 1.5 7 7 0 0 1 8-1.5V4.8a6 6 0 0 0-8 1.7ZM12 7v13"/></svg><span>Panduan simbol</span></a>
+      <p class="footnote">Gunakan kartu CareTag simulasi yang terdaftar. Kamera hanya aktif saat pemindaian, bukan untuk membaca label pakaian asli.</p>
+      <a href="/cards.html" class="print-link">Lihat kartu CareTag untuk dicetak ↗</a>
+    </section>
+    <section id="scanner" aria-label="Pemindai CareTag" hidden>
+      <header class="topbar"><button id="back" class="back" aria-label="Kembali ke beranda">‹ Kembali</button><b>CareTag <span>AR</span></b></header>
+      <div class="camera" id="camera">
+        <video id="video" muted playsinline autoplay aria-hidden="true" disablepictureinpicture></video>
+        <canvas id="frozen" role="img" hidden aria-label="Gambar kamera terkunci"></canvas>
+        <div class="status" role="status" aria-live="polite" aria-atomic="true"><span id="statusGlyph" aria-hidden="true"></span><svg id="statusLock" class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" hidden><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><span id="status">Mencari CareTag…</span></div>
+        <div id="cameraPlaceholder" class="camera-placeholder" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span id="cameraPrompt">Menyiapkan kamera</span>
+        </div>
+        <div id="reticle" class="reticle" aria-hidden="true"></div>
+        <div id="floating" class="floating" hidden><div class="symbol-panel"><img id="symbol" alt=""><small id="floatCategory"></small></div></div>
+        <div class="camera-footer"><span id="cameraMode">Menyiapkan kamera</span><span id="tagId">—</span></div>
+      </div>
+      <section id="searchPanel" class="panel" aria-labelledby="searchTitle">
+        <span class="chip" id="searchChip">Pemindaian</span>
+        <h2 id="searchTitle" tabindex="-1">Mencari CareTag…</h2><p id="searchText">Arahkan kamera ke marker terdaftar. Pastikan cahaya cukup dan marker terlihat utuh.</p>
+        <button id="retry" class="primary" hidden>Coba lagi</button>
+      </section>
+      <section id="detectedPanel" class="panel" aria-labelledby="detectedTitle" hidden>
+        <div class="row"><span class="chip success">✓ Marker ditemukan</span><span id="detectedCount" class="counter"></span></div>
+        <h2 id="detectedTitle" tabindex="-1"></h2><p>Pastikan CareTag terlihat jelas. Kunci untuk membaca semua petunjuk tanpa menahan arah kamera.</p>
+        <p id="lockHint" class="notice warning" role="status" hidden></p>
+        <button id="lock" class="primary" aria-describedby="lockNote" disabled><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg> <span id="lockLabel">Kunci CareTag</span></button>
+        <small id="lockNote" class="footnote">Kamera berhenti setelah CareTag terkunci.</small>
+      </section>
+      <section id="resultPanel" class="panel" aria-labelledby="title" hidden>
+        <div class="row"><span class="chip" id="category"></span><span id="count" class="counter"></span></div>
+        <div id="swipe" class="result-content" aria-live="polite" aria-atomic="true"><span class="sr-only" id="slidePosition"></span><h2 id="title" tabindex="-1"></h2><p id="meaning"></p></div>
+        <div id="navigation" class="navigation">
+          <button class="arrow" id="prev" aria-label="Petunjuk sebelumnya">‹</button>
+          <div id="dots" class="dots" aria-hidden="true"></div>
+          <button class="arrow" id="next" aria-label="Petunjuk berikutnya">›</button>
+        </div>
+        <small id="swipeHint" class="footnote">Geser petunjuk atau gunakan panah.</small>
+        <button id="rescan" class="secondary"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-6V4m0 7h-7"/></svg> Pindai ulang</button>
+      </section>
+    </section>
+  </main>
+  <noscript><p class="noscript">CareTag AR memerlukan JavaScript untuk mengakses kamera dan mengenali marker.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

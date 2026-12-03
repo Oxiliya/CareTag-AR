@@ -1,0 +1,35 @@
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+import {openApp} from './open-app.mjs';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PW_MODULE||'playwright');
+const url=process.env.CARETAG_URL||'http://localhost:4177/';
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:375,height:812}});
+ await openApp(page,url);
+ assert.equal(await page.evaluate(()=>isSecureContext),true);
+ assert.equal(await page.evaluate(()=>typeof navigator.mediaDevices?.getUserMedia),'function');
+ const root=await page.request.get(url);
+ assert.equal(root.status(),200);
+ const headers=root.headers();
+ assert.match(headers['permissions-policy'],/camera=\(self\)/);
+ assert.match(headers['permissions-policy'],/microphone=\(\)/);
+ assert.match(headers['content-security-policy'],/connect-src 'self' data:/);
+ assert.match(headers['x-robots-tag'],/noindex/);
+ assert.equal(headers['x-content-type-options'],'nosniff');
+ const cards=await page.goto(new URL('/cards.html',url).href);
+ assert.equal(cards.status(),200);
+ const tags=await (await page.request.get(new URL('/caretags.json',url).href)).json();
+ assert.equal(await page.locator('.card').count(),tags.length);
+ assert.equal(await page.locator('.marker').count(),tags.length);
+ assert.equal(await page.locator('#cardsTitle').textContent(),'CareTag AR');
+ await page.waitForFunction(()=>[...document.querySelectorAll('.card img')].every(i=>i.complete&&i.naturalWidth>0));
+ assert.equal(await page.locator('#printCards').isDisabled(),true);
+ await page.locator('[data-card-choice]').first().check();
+ assert.equal(await page.locator('#printCards').isDisabled(),false);
+ await page.evaluate(()=>{window.printCalled=false;window.print=()=>{window.printCalled=true}});
+ await page.locator('#printCards').click();
+ assert.equal(await page.evaluate(()=>window.printCalled),true);
+ console.log('PASS hosting: secure camera context, headers present, '+tags.length+' cards with all images loaded, selected-card printing works');
+}finally{await browser.close()}

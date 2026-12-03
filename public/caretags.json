@@ -1,0 +1,94 @@
+[
+  {
+    "id": "CT001",
+    "name": "Simulasi cuci tangan",
+    "priority": "pilot",
+    "standard": "ISO 3758:2023",
+    "markerFile": "markers/ct001.patt",
+    "symbolIds": [
+      "wash-hand",
+      "bleach-do-not",
+      "dry-tumble-do-not",
+      "dry-flat",
+      "iron-low",
+      "professional-dryclean-do-not"
+    ],
+    "demoPurpose": "Prototipe pertama, dua petunjuk pengeringan yang tidak saling bertentangan, navigasi 6 halaman."
+  },
+  {
+    "id": "CT002",
+    "name": "Simulasi cuci normal 30°C",
+    "priority": "uas",
+    "standard": "ISO 3758:2023",
+    "markerFile": "markers/ct002.patt",
+    "symbolIds": [
+      "wash-normal-30",
+      "bleach-non-chlorine",
+      "dry-tumble-low",
+      "iron-low",
+      "professional-dryclean-do-not"
+    ],
+    "demoPurpose": "Contoh suhu rendah, pemutih nonklorin dan pengering suhu rendah."
+  },
+  {
+    "id": "CT003",
+    "name": "Simulasi cuci normal 40°C",
+    "priority": "uas",
+    "standard": "ISO 3758:2023",
+    "markerFile": "markers/ct003.patt",
+    "symbolIds": [
+      "wash-normal-40",
+      "bleach-any",
+      "dry-tumble-normal",
+      "iron-medium",
+      "professional-dryclean-p"
+    ],
+    "demoPurpose": "Menunjukkan penggantian CareTag dan variasi instruksi yang mengizinkan perawatan tertentu."
+  },
+  {
+    "id": "CT004",
+    "name": "Simulasi cuci lembut 40°C",
+    "priority": "uas",
+    "standard": "ISO 3758:2023",
+    "markerFile": "markers/ct004.patt",
+    "symbolIds": [
+      "wash-gentle-40",
+      "bleach-do-not",
+      "dry-tumble-do-not",
+      "dry-line",
+      "iron-medium",
+      "professional-dryclean-f"
+    ],
+    "demoPurpose": "Siklus lembut, pengering mesin dilarang tetapi jemur gantung diizinkan, simbol F profesional."
+  },
+  {
+    "id": "CT005",
+    "name": "Simulasi perawatan profesional",
+    "priority": "uas",
+    "standard": "ISO 3758:2023",
+    "markerFile": "markers/ct005.patt",
+    "symbolIds": [
+      "wash-do-not",
+      "bleach-do-not",
+      "dry-tumble-do-not",
+      "iron-do-not",
+      "professional-dryclean-p"
+    ],
+    "demoPurpose": "Menampilkan larangan cuci dengan air dan petunjuk layanan profesional; bukan sekadar larangan mesin cuci."
+  },
+  {
+    "id": "CT006",
+    "name": "Simulasi cuci sangat lembut 30°C",
+    "priority": "uas",
+    "standard": "ISO 3758:2023",
+    "markerFile": "markers/ct006.patt",
+    "symbolIds": [
+      "wash-very-gentle-30",
+      "bleach-do-not",
+      "dry-flat",
+      "iron-do-not",
+      "professional-wetclean-normal"
+    ],
+    "demoPurpose": "Variasi siklus sangat lembut, pengeringan mendatar, dan layanan wet cleaning."
+  }
+]

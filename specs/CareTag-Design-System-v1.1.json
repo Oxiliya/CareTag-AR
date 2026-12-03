@@ -1,0 +1,114 @@
+{
+  "name": "CareTag AR Design System",
+  "version": "1.1-draft",
+  "scope": "Rancangan UI/UX mobile-first untuk prototipe UAS; belum merupakan implementasi aplikasi.",
+  "direction": "Clean, minimal, ramah, beraksen teal; satu aksi utama per layar. Alur: pindai, kunci, baca.",
+  "colors": {
+    "light": {
+      "background": "#F5F8F7",
+      "surface": "#FFFFFF",
+      "ink": "#172F2B",
+      "mutedText": "#4C6660",
+      "border": "#D7E4DF",
+      "primary": "#0F766E",
+      "primaryPressed": "#0B5E58",
+      "onPrimary": "#FFFFFF",
+      "accentSurface": "#DDF5EC",
+      "onAccent": "#125E52",
+      "success": "#146C43",
+      "successSurface": "#DFF3E8",
+      "warning": "#9A5700",
+      "warningSurface": "#FFF2D8",
+      "danger": "#B42318",
+      "dangerSurface": "#FEECEB"
+    },
+    "camera": {
+      "chrome": "#17352F",
+      "overlayText": "#FFFFFF",
+      "reticle": "#94DCC6",
+      "statusOverlay": "#102F2BE8"
+    },
+    "usage": {
+      "primary": "Aksi utama, tautan, elemen aktif, indikator halaman aktif.",
+      "accentSurface": "Sorotan lembut, chip kategori, dan status CareTag terkunci; bukan makna aman atau larangan.",
+      "success": "Status marker terdeteksi.",
+      "warning": "Marker hilang sebelum dikunci atau panduan perlu perhatian.",
+      "danger": "Larangan pada petunjuk atau kesalahan akses kamera; sertakan teks.",
+      "symbols": "Hitam pada latar putih sebagaimana SVG koleksi; makna tidak bergantung pada warna."
+    },
+    "optionalDarkPreview": {
+      "background": "#13231F",
+      "surface": "#1C322C",
+      "ink": "#F1F8F4",
+      "mutedText": "#A9C5BB",
+      "border": "#385149",
+      "primary": "#76D9C1",
+      "onPrimary": "#12382F",
+      "accentSurface": "#25483E",
+      "onAccent": "#A8EFDA"
+    }
+  },
+  "typography": {
+    "family": "Plus Jakarta Sans",
+    "fallback": "Segoe UI, system-ui, sans-serif",
+    "roles": {
+      "display": {"sizePx": 28, "weight": 700, "lineHeight": 1.2},
+      "heading": {"sizePx": 20, "weight": 700, "lineHeight": 1.3},
+      "body": {"sizePx": 16, "weight": 400, "lineHeight": 1.55},
+      "label": {"sizePx": 14, "weight": 600, "lineHeight": 1.4},
+      "caption": {"sizePx": 12, "weight": 500, "lineHeight": 1.4}
+    }
+  },
+  "layout": {
+    "spacingPx": [4, 8, 12, 16, 24, 32],
+    "pagePaddingPx": 20,
+    "radiusPx": {"button": 14, "card": 18, "floatingSymbol": 20, "chip": 999},
+    "touchTargetMinPx": 44,
+    "primaryButtonHeightPx": 52,
+    "mobileContentWidthMaxPx": 480,
+    "borderWidthPx": 1
+  },
+  "icons": {
+    "interface": "Ikon outline konsisten, 24px, stroke 2px; label untuk tindakan penting.",
+    "careSymbols": "SVG dari CareTag-Symbols, satu makna per ID; tidak mengubah bentuk atau proporsi simbol.",
+    "floatingSymbol": "Satu SVG pada bidang putih atau mint terang di atas marker. Pada live scanner, konten mengikuti posisi marker. Setelah dikunci, posisinya dipertahankan pada gambar beku dan simbol berganti sesuai halaman aktif.",
+    "lockGlyph": "Ikon gembok dan teks Kunci CareTag/CareTag terkunci; jangan gunakan ikon saja.",
+    "status": "Teks bersama ikon; gunakan warna sebagai pelengkap, bukan satu-satunya petunjuk."
+  },
+  "motion": {
+    "slideTransitionMs": 180,
+    "floatCycleMs": 2400,
+    "floatStyle": "Gerak vertikal kecil dan perlahan; bukan rotasi penuh.",
+    "reducedMotion": "Nonaktifkan efek melayang/transisi non-esensial ketika pengguna memilih reduced motion.",
+    "autoAdvance": false
+  },
+  "screens": {
+    "home": {"purpose": "Mengantar pengguna langsung ke pemindai.", "primaryAction": "Mulai pindai", "content": ["Brand CareTag AR", "Deskripsi singkat", "Instruksi arahkan kamera ke marker khusus"]},
+    "scanner": {"purpose": "Mencari marker terdaftar secara live.", "primaryAction": "Arahkan kamera ke CareTag", "content": ["Kembali", "Status kamera aktif", "Reticle", "Panduan pemindaian"]},
+    "detected": {"purpose": "Memastikan marker terdeteksi sebelum membaca petunjuk.", "primaryAction": "Kunci CareTag", "content": ["Floating 2D preview", "ID CareTag", "Jumlah petunjuk", "Instruksi penguncian", "Tombol Kunci CareTag"]},
+    "lockedResult": {"purpose": "Menjelajahi beberapa petunjuk tanpa mempertahankan arah kamera.", "primaryAction": "Geser petunjuk", "secondaryAction": "Pindai ulang", "content": ["Status CareTag terkunci", "Gambar beku", "Floating 2D symbol", "ID CareTag", "Kategori", "Posisi halaman i/n", "Judul", "Arti/panduan", "Tombol sebelumnya dan berikutnya", "Pagination dots", "Pindai ulang"]}
+  },
+  "lockCareTag": {
+    "required": true,
+    "availableWhen": "Marker terdaftar terdeteksi dengan stabil dan frame kamera siap.",
+    "liveState": "Pratinjau Floating 2D mengikuti marker; carousel belum dibuka.",
+    "onLock": "Ambil frame diam dan posisi visual pada waktu yang sama; kunci data CareTag, tampilkan gambar beku, mulai carousel dari halaman pertama, lalu hentikan/pause pelacakan dan lepaskan kamera bila memungkinkan.",
+    "whileLocked": "Pergerakan ponsel dan marker lain tidak mengubah gambar, posisi visual, data, atau indeks carousel. Hanya pilihan pengguna yang mengubah petunjuk aktif.",
+    "failure": "Jika marker hilang atau pengambilan frame gagal sebelum kunci berhasil, jangan masuk locked view; beri instruksi arahkan ulang dan coba lagi.",
+    "rescanOrBack": "Lepaskan hasil terkunci, hapus frame sementara serta pilihan, mulai pemindaian baru atau kembali ke beranda.",
+    "privacy": "Frame disimpan sementara hanya di memori perangkat, tidak diunggah, tidak disimpan permanen, dan dihapus saat pemindaian baru atau keluar. Bukan perekaman video."
+  },
+  "interactionRules": [
+    "Satu marker unik memuat kumpulan ID simbol yang didaftarkan; tidak memindai simbol perawatan arbitrer dan tidak memakai AI.",
+    "Satu visualisasi AR dan satu petunjuk aktif dalam satu waktu.",
+    "Pengguna harus memilih Kunci CareTag setelah marker terdeteksi; carousel ditampilkan hanya setelah penguncian berhasil.",
+    "Dalam locked view, swipe horizontal pada panel informasi dan tombol navigasi mengubah halaman secara manual.",
+    "Indikator dan jumlah halaman dinamis; jika hanya satu simbol, sembunyikan kontrol navigasi.",
+    "Jika marker hilang sebelum dikunci, hilangkan pratinjau AR dan tombol Kunci CareTag sampai marker terdeteksi kembali.",
+    "Setelah terkunci, marker dan kamera tidak lagi perlu terlihat. Pertahankan gambar, isi dan halaman carousel sampai pengguna memilih Pindai ulang atau Kembali.",
+    "Jika izin kamera ditolak atau kamera tidak tersedia, beri alasan yang terbaca serta aksi Coba lagi/Kembali.",
+    "Jika marker tidak dikenali, beri status Mencari CareTag dan panduan cahaya, jarak, serta marker yang terdaftar; jangan menampilkan hasil tebakan.",
+    "Gunakan status wajib dengan teks, tombol dengan target sentuh 44x44 px, fokus keyboard, dan informasi tidak bergantung pada warna."
+  ],
+  "excluded": ["3D", "audio", "login", "pengenalan label asli otomatis", "backend", "fitur tambahan di luar UAS"]
+}

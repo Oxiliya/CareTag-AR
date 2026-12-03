@@ -1,0 +1,1166 @@
+{
+  "version": 1,
+  "reviewDate": "2026-12-03",
+  "purpose": "Koleksi terkurasi untuk perencanaan prototipe CareTag AR, bukan standar resmi atau alat sertifikasi label.",
+  "counts": {
+    "input": 68,
+    "selected": 41,
+    "core": 28,
+    "supplemental": 13,
+    "duplicate": 25,
+    "excluded": 2
+  },
+  "groups": [
+    {
+      "category": "washing",
+      "title": "Pencucian",
+      "core": 12,
+      "supplemental": 4,
+      "total": 16
+    },
+    {
+      "category": "bleaching",
+      "title": "Pemutihan",
+      "core": 3,
+      "supplemental": 0,
+      "total": 3
+    },
+    {
+      "category": "drying",
+      "title": "Pengeringan",
+      "core": 5,
+      "supplemental": 8,
+      "total": 13
+    },
+    {
+      "category": "ironing",
+      "title": "Penyetrikaan",
+      "core": 4,
+      "supplemental": 0,
+      "total": 4
+    },
+    {
+      "category": "professional",
+      "title": "Perawatan profesional",
+      "core": 4,
+      "supplemental": 1,
+      "total": 5
+    }
+  ],
+  "sources": {
+    "s1": {
+      "name": "Laundry Symbols",
+      "zip": "symbols.zip",
+      "repository": "https://github.com/tvler/laundry-symbols",
+      "copyright": "Copyright (c) 2020 Tyler Deitz",
+      "license": "MIT"
+    },
+    "s2": {
+      "name": "Care Label Symbols",
+      "zip": "svg.zip",
+      "repository": "https://github.com/kobo-labs-open-source/care-label-symbols",
+      "copyright": "Copyright (c) 2026 Kobo Labs Research",
+      "license": "MIT"
+    }
+  },
+  "references": {
+    "iso": {
+      "title": "ISO 3758:2023 — Textiles: Care labelling code using symbols",
+      "url": "https://www.iso.org/standard/74401.html"
+    },
+    "tables": {
+      "title": "EN ISO 3758:2023 — pratinjau teks standar, Tabel 1–4 dan 5 (adopsi SIST)",
+      "url": "https://standards.iteh.ai/catalog/standards/cen/01e8ee25-4eb1-4c84-b067-f9a4d8cdbf0f/en-iso-3758-2023"
+    },
+    "ginetex": {
+      "title": "GINETEX — Care Symbols, ISO 3758:2023",
+      "url": "https://www.ginetex.net/gb/labelling/care-symbols.asp"
+    },
+    "revision": {
+      "title": "GINETEX — Perubahan ISO 3758:2023",
+      "url": "https://www.ginetex.net/article/GB/iso-37582023-standard-has-been-published"
+    },
+    "professional": {
+      "title": "GINETEX — Table of Textile Care Symbols (solvent P/F)",
+      "url": "https://www.ginetex.net/userfiles/files/Table_of_textile_care_symbols_en.pdf#page=20"
+    },
+    "astm": {
+      "title": "FTC — ASTM Guide to Care Symbols (referensi varian Amerika Utara)",
+      "url": "https://www.ftc.gov/system/files/documents/rules/care-labeling-textile-wearing-apparel-certain-piece-goods/astm_care_symbols_chart.pdf?lv=true"
+    },
+    "canada": {
+      "title": "Government of Canada — Guide to Apparel and Textile Care Symbols",
+      "url": "https://ised-isde.canada.ca/site/office-consumer-affairs/en/product-safety-recalls-and-labelling/guide-apparel-and-textile-care-symbols"
+    },
+    "trademark": {
+      "title": "GINETEX — Ketentuan hak penggunaan simbol",
+      "url": "https://www.ginetex.net/en/care-labelling/"
+    }
+  },
+  "symbols": [
+    {
+      "id": "wash-normal-30",
+      "category": "washing",
+      "title": "Cuci normal, maksimum 30°C",
+      "meaning": "Pencucian dengan siklus normal. Suhu air tidak boleh melebihi 30°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-normal-30.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "machine-wash-cold.svg",
+          "reason": "Varian 1 titik ASTM; ekuivalen dengan angka suhu pada SVG utama. Rujuk diagram FTC, bukan nama file suhu relatif."
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "tables",
+        "astm"
+      ],
+      "temperatureC": 30,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-normal-30.svg",
+      "sha256": "7f3f9273e81eaf8f39e6ec08fd22423dae13f7d2148de33e8411a47afff158a7"
+    },
+    {
+      "id": "wash-normal-40",
+      "category": "washing",
+      "title": "Cuci normal, maksimum 40°C",
+      "meaning": "Pencucian dengan siklus normal. Suhu air tidak boleh melebihi 40°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-normal-40.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "machine-wash-warm.svg",
+          "reason": "Varian 2 titik ASTM; ekuivalen dengan angka suhu pada SVG utama. Rujuk diagram FTC, bukan nama file suhu relatif."
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "tables",
+        "astm"
+      ],
+      "temperatureC": 40,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-normal-40.svg",
+      "sha256": "f51898f869b9b34879a8362f0732c54fcc01fd8c94fa0199cafa8d94cbf9e997"
+    },
+    {
+      "id": "wash-normal-50",
+      "category": "washing",
+      "title": "Cuci normal, maksimum 50°C",
+      "meaning": "Pencucian dengan siklus normal. Suhu air tidak boleh melebihi 50°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-normal-50.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "machine-wash-hot.svg",
+          "reason": "Varian 3 titik ASTM; ekuivalen dengan angka suhu pada SVG utama. Rujuk diagram FTC, bukan nama file suhu relatif."
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "tables",
+        "astm"
+      ],
+      "temperatureC": 50,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-normal-50.svg",
+      "sha256": "ece38b46790939656e341d9d4fc8deaa54dbeba8ffc68f5204cc4d182281cf69"
+    },
+    {
+      "id": "wash-normal-60",
+      "category": "washing",
+      "title": "Cuci normal, maksimum 60°C",
+      "meaning": "Pencucian dengan siklus normal. Suhu air tidak boleh melebihi 60°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-normal-60.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "machine-wash-very-hot.svg",
+          "reason": "Varian 4 titik ASTM; ekuivalen dengan angka suhu pada SVG utama. Rujuk diagram FTC, bukan nama file suhu relatif."
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "tables",
+        "astm"
+      ],
+      "temperatureC": 60,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-normal-60.svg",
+      "sha256": "fda6c61286c1e5f069a9073d8b742d0381b4019f3a4bb4a8cf03d4efad92b0c7"
+    },
+    {
+      "id": "wash-normal-70",
+      "category": "washing",
+      "title": "Cuci normal, maksimum 70°C",
+      "meaning": "Pencucian dengan siklus normal. Suhu air tidak boleh melebihi 70°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-normal-70.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "tables",
+        "astm"
+      ],
+      "temperatureC": 70,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-normal-70.svg",
+      "sha256": "e1f80347793ccbe6be56f96e54a9fdecfe8b8f1eb63a0fee67ec0d9c0dab27e2"
+    },
+    {
+      "id": "wash-normal-95",
+      "category": "washing",
+      "title": "Cuci normal, maksimum 95°C",
+      "meaning": "Pencucian dengan siklus normal. Suhu air tidak boleh melebihi 95°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-normal-95.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "tables",
+        "astm"
+      ],
+      "temperatureC": 95,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-normal-95.svg",
+      "sha256": "eaa966016ad6268fae1fd4177e59e1fa3f41279d4c23326c053b900fa04f962d"
+    },
+    {
+      "id": "wash-gentle-30",
+      "category": "washing",
+      "title": "Cuci lembut, maksimum 30°C",
+      "meaning": "Pilih siklus lembut dengan gerakan mekanis yang dikurangi. Suhu air maksimum 30°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-gentle-30.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 30,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-gentle-30.svg",
+      "sha256": "3025605a956b803d8c28dd80547fe75cdd2c8ee312cd12c9692f3e16c94cae41"
+    },
+    {
+      "id": "wash-gentle-40",
+      "category": "washing",
+      "title": "Cuci lembut, maksimum 40°C",
+      "meaning": "Pilih siklus lembut dengan gerakan mekanis yang dikurangi. Suhu air maksimum 40°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-gentle-40.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 40,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-gentle-40.svg",
+      "sha256": "817083e0a6e14b1e716c341a40b88106218f2e2fd40bd4f8929c33dc08db1c15"
+    },
+    {
+      "id": "wash-very-gentle-30",
+      "category": "washing",
+      "title": "Cuci sangat lembut, maksimum 30°C",
+      "meaning": "Pilih siklus sangat lembut dengan gerakan mekanis minimal. Suhu air maksimum 30°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-very-gentle-30.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 30,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-very-gentle-30.svg",
+      "sha256": "a77e4d6ba10ab5cfe1e306a719f9d4dfb2673ac488e56127a6783fd3fc3d75ea"
+    },
+    {
+      "id": "wash-very-gentle-40",
+      "category": "washing",
+      "title": "Cuci sangat lembut, maksimum 40°C",
+      "meaning": "Pilih siklus sangat lembut dengan gerakan mekanis minimal. Suhu air maksimum 40°C.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-very-gentle-40.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 40,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "washing-machine",
+      "svgPath": "svg/core/washing/wash-very-gentle-40.svg",
+      "sha256": "fe0365cef6e5d5998108fccc6017ddf2bd210865994a8b6c95a3a2e45af1f4dc"
+    },
+    {
+      "id": "wash-hand",
+      "category": "washing",
+      "title": "Cuci dengan tangan",
+      "meaning": "Cuci dengan tangan pada suhu air maksimum 40°C secara lembut; hindari menggosok atau memeras dengan memelintir.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-hand.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "hand-wash.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 40,
+      "temperatureType": "maksimum suhu air",
+      "modelKey": "hand-wash",
+      "note": "Ini varian cuci tangan biasa, bukan simbol baru cuci tangan pada suhu ambien.",
+      "svgPath": "svg/core/washing/wash-hand.svg",
+      "sha256": "8c9bc1c7ad19d796007623f185b79ad5c66fea2ae06ab7e750bbccae27360e97"
+    },
+    {
+      "id": "wash-do-not",
+      "category": "washing",
+      "title": "Jangan dicuci",
+      "meaning": "Pencucian domestik dengan air, baik menggunakan tangan maupun mesin, tidak diperbolehkan. Ikuti petunjuk perawatan profesional pada label jika ada.",
+      "asset": {
+        "source": "s2",
+        "file": "wash-do-not.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "do-not-machine-wash.svg",
+          "reason": "Nama asli menyesatkan: bak dicoret melarang pencucian domestik dengan air, bukan hanya mesin cuci."
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "washing-machine",
+      "prohibited": true,
+      "svgPath": "svg/core/washing/wash-do-not.svg",
+      "sha256": "76c186de333192604aee6df1fc5d5f5527b9080486412a82a30981752589f2e4"
+    },
+    {
+      "id": "wash-cycle-normal",
+      "category": "washing",
+      "title": "Siklus cuci normal",
+      "meaning": "Gunakan siklus mesin cuci normal. Simbol tanpa angka/titik tidak menunjukkan batas suhu tertentu; baca instruksi suhu lain pada label.",
+      "asset": {
+        "source": "s1",
+        "file": "machine-wash-normal.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "washing-machine",
+      "note": "Siklus saja; berbeda dari simbol suhu ISO.",
+      "svgPath": "svg/supplemental/washing/wash-cycle-normal.svg",
+      "sha256": "5896b1d7cf59b794e3e64d68ea2260adc16880997d33edb51cdf5eaa6109aa72"
+    },
+    {
+      "id": "wash-cycle-gentle",
+      "category": "washing",
+      "title": "Siklus cuci lembut",
+      "meaning": "Gunakan siklus permanent press atau lembut (satu garis di bawah bak). Simbol ini tidak memuat batas suhu tertentu.",
+      "asset": {
+        "source": "s1",
+        "file": "machine-wash-permanent-press.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "washing-machine",
+      "svgPath": "svg/supplemental/washing/wash-cycle-gentle.svg",
+      "sha256": "826fa0f8e264561b3864861867c806e8760e748a320c9609f40ea2fb2f1851d3"
+    },
+    {
+      "id": "wash-cycle-delicate",
+      "category": "washing",
+      "title": "Siklus cuci sangat lembut",
+      "meaning": "Gunakan siklus delicate/gentle (dua garis di bawah bak). Simbol ini tidak memuat batas suhu tertentu.",
+      "asset": {
+        "source": "s1",
+        "file": "machine-wash-delicate.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "washing-machine",
+      "svgPath": "svg/supplemental/washing/wash-cycle-delicate.svg",
+      "sha256": "feabf60ac8d145544c93b8e961886700ee72e32490dcb848979215f0b0d5740a"
+    },
+    {
+      "id": "wash-do-not-wring",
+      "category": "washing",
+      "title": "Jangan diperas dengan memelintir",
+      "meaning": "Hindari memeras atau memelintir kain untuk mengeluarkan air; ikuti cara pengeringan pada label.",
+      "asset": {
+        "source": "s1",
+        "file": "do-not-wring.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "hand-wash",
+      "prohibited": true,
+      "note": "Petunjuk tambahan, bukan pengganti simbol dasar pencucian.",
+      "svgPath": "svg/supplemental/washing/wash-do-not-wring.svg",
+      "sha256": "2ff95a784f26271dc3c3f1d669a6b533229199ee6262f7ba8ae27d191b504044"
+    },
+    {
+      "id": "bleach-any",
+      "category": "bleaching",
+      "title": "Pemutih boleh digunakan",
+      "meaning": "Pemutih berbasis klorin maupun oksigen/nonklorin diperbolehkan bila diperlukan sesuai petunjuk produk.",
+      "asset": {
+        "source": "s2",
+        "file": "bleach-any.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "bleach.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "bleach-bottle",
+      "svgPath": "svg/core/bleaching/bleach-any.svg",
+      "sha256": "a69c5b2bf10f504d781b68731678a16046b2174e0fbfae67e4e6c590c08a8e96"
+    },
+    {
+      "id": "bleach-non-chlorine",
+      "category": "bleaching",
+      "title": "Hanya pemutih nonklorin",
+      "meaning": "Gunakan pemutih oksigen/nonklorin bila diperlukan. Pemutih klorin tidak diperbolehkan.",
+      "asset": {
+        "source": "s2",
+        "file": "bleach-non-chlorine.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "bleach-non-chlorine.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "bleach-bottle",
+      "svgPath": "svg/core/bleaching/bleach-non-chlorine.svg",
+      "sha256": "9856acc9214724be9e0054192be39f48340a4940a4548b03fbc3bcbcd575db50"
+    },
+    {
+      "id": "bleach-do-not",
+      "category": "bleaching",
+      "title": "Jangan gunakan pemutih",
+      "meaning": "Jangan gunakan bahan pemutih, baik berbasis klorin maupun oksigen. Gunakan produk pencuci tanpa pemutih.",
+      "asset": {
+        "source": "s2",
+        "file": "bleach-do-not.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "do-not-bleach.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "bleach-bottle",
+      "prohibited": true,
+      "svgPath": "svg/core/bleaching/bleach-do-not.svg",
+      "sha256": "6d81d850ecf70912a5cc6391c75ddaf696ae1fd943b58cf1fd2fb543061f4524"
+    },
+    {
+      "id": "dry-line",
+      "category": "drying",
+      "title": "Jemur dengan digantung",
+      "meaning": "Setelah kelebihan air dikeluarkan, gantung pakaian pada tali atau gantungan untuk pengeringan alami.",
+      "asset": {
+        "source": "s2",
+        "file": "dry-line.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "hang-dry.svg",
+          "reason": "Simbol lengkungan adalah representasi ASTM alternatif; maknanya pengeringan dengan digantung."
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "clothesline",
+      "svgPath": "svg/core/drying/dry-line.svg",
+      "sha256": "81e529a5a912b03dfa8d38d4581509eddb90ddec75adbb36da3e996854b4b53d"
+    },
+    {
+      "id": "dry-flat",
+      "category": "drying",
+      "title": "Keringkan secara mendatar",
+      "meaning": "Setelah kelebihan air dikeluarkan, letakkan pakaian mendatar pada permukaan yang sesuai untuk dikeringkan.",
+      "asset": {
+        "source": "s2",
+        "file": "dry-flat.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "dry-flat.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "drying-rack",
+      "svgPath": "svg/core/drying/dry-flat.svg",
+      "sha256": "e5214e5992a51587c0ec0bec5ceb3fbbefa8dc5219c9da8201bc0fa9bbf1139e"
+    },
+    {
+      "id": "dry-tumble-low",
+      "category": "drying",
+      "title": "Pengering putar suhu rendah",
+      "meaning": "Pengering putar boleh digunakan pada suhu rendah. Dalam ISO 3758:2023, suhu udara buang maksimum 60°C (satu titik).",
+      "asset": {
+        "source": "s2",
+        "file": "dry-tumble-normal-low.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "tumble-dry-low.svg",
+          "reason": "Bentuk ekuivalen satu titik; interpretasikan batas suhu sesuai standar label."
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 60,
+      "temperatureType": "maksimum suhu udara buang mesin pengering",
+      "modelKey": "tumble-dryer",
+      "note": "Makna kualitatif ASTM juga panas rendah; jangan gunakan angka ISO pada label dengan standar lain.",
+      "svgPath": "svg/core/drying/dry-tumble-low.svg",
+      "sha256": "ae6121827268baf2eb36c4e1b1bef0c7369013e184189c9512832169c19eb4fe"
+    },
+    {
+      "id": "dry-tumble-normal",
+      "category": "drying",
+      "title": "Pengering putar suhu normal",
+      "meaning": "Pengering putar boleh digunakan pada suhu normal. Dalam ISO 3758:2023, suhu udara buang maksimum 80°C (dua titik).",
+      "asset": {
+        "source": "s2",
+        "file": "dry-tumble-normal-medium.svg",
+        "reason": "Nama asli medium; untuk ISO dua titik adalah suhu normal."
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "tumble-dry-medium.svg",
+          "reason": "Bentuk ekuivalen dua titik; penamaan medium dari ASTM tidak digunakan sebagai nama ISO."
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 80,
+      "temperatureType": "maksimum suhu udara buang mesin pengering",
+      "modelKey": "tumble-dryer",
+      "svgPath": "svg/core/drying/dry-tumble-normal.svg",
+      "sha256": "c5f204a4f6c97f844d876e37e91644ae59c229404ae3ae140efe599f0efec341"
+    },
+    {
+      "id": "dry-tumble-do-not",
+      "category": "drying",
+      "title": "Jangan gunakan pengering putar",
+      "meaning": "Jangan mengeringkan pakaian di mesin pengering berputar. Ikuti panduan pengeringan alami yang sesuai pada label.",
+      "asset": {
+        "source": "s2",
+        "file": "dry-tumble-do-not.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "do-not-tumble-dry.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "tumble-dryer",
+      "prohibited": true,
+      "svgPath": "svg/core/drying/dry-tumble-do-not.svg",
+      "sha256": "369a043a298b7ec24dae19c139dde30aecf987b6447ea957b3d525b265b07fc2"
+    },
+    {
+      "id": "dry-drip-astm",
+      "category": "drying",
+      "title": "Jemur basah hingga menetes",
+      "meaning": "Gantung pakaian yang masih basah agar air menetes secara alami; pengeringan ini dilakukan tanpa mengekstrak kelebihan air terlebih dahulu.",
+      "asset": {
+        "source": "s2",
+        "file": "dry-drip.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "drip-dry.svg",
+          "reason": ""
+        }
+      ],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "clothesline",
+      "note": "Tiga garis vertikal adalah varian ASTM; simbol ISO drip line menggunakan dua garis. Jangan jadikan representasi ISO resmi.",
+      "svgPath": "svg/supplemental/drying/dry-drip-astm.svg",
+      "sha256": "d8cdd08a9b2911d8ab943e8f81a399885dda8b6ee4f547b9741d5b2680fda96c"
+    },
+    {
+      "id": "dry-shade",
+      "category": "drying",
+      "title": "Keringkan di tempat teduh",
+      "meaning": "Lakukan metode pengeringan alami yang ditentukan pada label di tempat teduh, bukan di bawah sinar matahari langsung.",
+      "asset": {
+        "source": "s1",
+        "file": "dry-in-shade.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "clothesline",
+      "note": "Simbol tambahan; dipakai bersama metode line, drip, atau flat dry. ISO menggunakan varian kombinasi.",
+      "svgPath": "svg/supplemental/drying/dry-shade.svg",
+      "sha256": "823179270124a53b2aa6e5c22af1d3a84826c27465b14b2330b9aeb5dc9c8f3e"
+    },
+    {
+      "id": "dry-do-not",
+      "category": "drying",
+      "title": "Jangan dikeringkan",
+      "meaning": "Simbol tambahan ASTM yang digunakan bersama simbol jangan dicuci (do not wash). Jangan menyimpulkan bahwa pengeringan alami diizinkan.",
+      "asset": {
+        "source": "s1",
+        "file": "do-not-dry.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "drying-rack",
+      "prohibited": true,
+      "note": "Bukan pengganti larangan tumble dry; jangan gunakan sebagai simbol ISO tunggal.",
+      "svgPath": "svg/supplemental/drying/dry-do-not.svg",
+      "sha256": "2466bcdc5130db0b7fbc9b487566cddb55180c94c4cf89f8f0d22fb250af8f6b"
+    },
+    {
+      "id": "dry-tumble-any-heat",
+      "category": "drying",
+      "title": "Pengering putar, siklus normal",
+      "meaning": "Simbol pengering putar polos menunjukkan siklus normal/panas apa pun menurut diagram ASTM, tanpa batas numerik suhu pada simbol. Tetap ikuti instruksi lengkap label.",
+      "asset": {
+        "source": "s1",
+        "file": "tumble-dry-normal.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "tumble-dryer",
+      "note": "Bukan simbol ISO dua titik untuk maksimum 80°C.",
+      "svgPath": "svg/supplemental/drying/dry-tumble-any-heat.svg",
+      "sha256": "5c7a3479aaaa077557448cdb5103fa9e2a8127d55bb7a6f2b3c0a705dcb7b556"
+    },
+    {
+      "id": "dry-tumble-high-astm",
+      "category": "drying",
+      "title": "Pengering putar panas tinggi",
+      "meaning": "Pengering putar diperbolehkan pada pengaturan panas tinggi/siklus normal (tiga titik), sesuai sistem ASTM.",
+      "asset": {
+        "source": "s2",
+        "file": "dry-tumble-normal-high.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "tumble-dry-high.svg",
+          "reason": ""
+        }
+      ],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "tumble-dryer",
+      "note": "Jangan mengambil angka 95°C dari dataset asal; interpretasi numerik bergantung pada sistem. ISO 3758:2023 hanya menggunakan satu atau dua titik.",
+      "svgPath": "svg/supplemental/drying/dry-tumble-high-astm.svg",
+      "sha256": "ba5e3a6a0a89b80d3a98ba776bcfba279dbfdeaa346c78191108590fd072d7ec"
+    },
+    {
+      "id": "dry-tumble-gentle-low",
+      "category": "drying",
+      "title": "Pengering putar panas rendah, siklus lembut",
+      "meaning": "Pilih panas rendah dengan siklus permanent press/lembut (satu titik dan satu garis bawah).",
+      "asset": {
+        "source": "s2",
+        "file": "dry-tumble-gentle-low.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "tumble-dry-permanent-press.svg",
+          "reason": ""
+        }
+      ],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "tumble-dryer",
+      "svgPath": "svg/supplemental/drying/dry-tumble-gentle-low.svg",
+      "sha256": "5e51780ecefa7537885887df71f870efb8948b8bc5e92156faf4d035f60ca06b"
+    },
+    {
+      "id": "dry-tumble-delicate-low",
+      "category": "drying",
+      "title": "Pengering putar panas rendah, siklus sangat lembut",
+      "meaning": "Pilih panas rendah dengan siklus delicate/sangat lembut (satu titik dan dua garis bawah).",
+      "asset": {
+        "source": "s1",
+        "file": "tumble-dry-delicate.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "tumble-dryer",
+      "svgPath": "svg/supplemental/drying/dry-tumble-delicate-low.svg",
+      "sha256": "a86f4be404ef10146a9e4963e5db38772c4093f1b21196affb7149f357559fc3"
+    },
+    {
+      "id": "dry-tumble-no-heat",
+      "category": "drying",
+      "title": "Pengering putar tanpa panas",
+      "meaning": "Gunakan pengaturan udara/tanpa pemanas pada pengering putar. Lingkaran terisi menunjukkan no heat pada diagram ASTM.",
+      "asset": {
+        "source": "s1",
+        "file": "tumble-dry-no-heat.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "tumble-dryer",
+      "svgPath": "svg/supplemental/drying/dry-tumble-no-heat.svg",
+      "sha256": "8fbc43768e1a7dd3605a2a4d17046a80d9e24e2fd1dc04059ac29db65544a3f5"
+    },
+    {
+      "id": "iron-low",
+      "category": "ironing",
+      "title": "Setrika suhu rendah",
+      "meaning": "Dalam ISO 3758:2023, suhu pelat setrika maksimum 120°C (satu titik). Uap dapat berisiko merusak; ikuti petunjuk uap pada label.",
+      "asset": {
+        "source": "s2",
+        "file": "iron-low.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "iron-low.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 120,
+      "temperatureType": "maksimum suhu pelat setrika",
+      "modelKey": "iron",
+      "note": "ASTM dan edisi lama memakai nilai berbeda; angka ini hanya untuk ISO 2023.",
+      "svgPath": "svg/core/ironing/iron-low.svg",
+      "sha256": "d0f4111b9615c4eae305f9337f3eb0c098f288254a6436ab16a20105606fdec2"
+    },
+    {
+      "id": "iron-medium",
+      "category": "ironing",
+      "title": "Setrika suhu sedang",
+      "meaning": "Dalam ISO 3758:2023, suhu pelat setrika maksimum 160°C (dua titik). Jangan melebihi batas tersebut.",
+      "asset": {
+        "source": "s2",
+        "file": "iron-medium.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "iron-medium.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 160,
+      "temperatureType": "maksimum suhu pelat setrika",
+      "modelKey": "iron",
+      "note": "ASTM dan edisi lama memakai nilai berbeda; angka ini hanya untuk ISO 2023.",
+      "svgPath": "svg/core/ironing/iron-medium.svg",
+      "sha256": "94c3e0c64a28c7f52a85a5c0ce2cfba5674f7b24931309c4d3d677079c122338"
+    },
+    {
+      "id": "iron-high",
+      "category": "ironing",
+      "title": "Setrika suhu tinggi",
+      "meaning": "Dalam ISO 3758:2023, suhu pelat setrika maksimum 210°C (tiga titik). Jangan melebihi batas tersebut.",
+      "asset": {
+        "source": "s2",
+        "file": "iron-high.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "iron-high.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "temperatureC": 210,
+      "temperatureType": "maksimum suhu pelat setrika",
+      "modelKey": "iron",
+      "note": "ASTM dan edisi lama memakai nilai berbeda; angka ini hanya untuk ISO 2023.",
+      "svgPath": "svg/core/ironing/iron-high.svg",
+      "sha256": "5c316f233481df119681286cf1faf779b41d4a93a6152949ed6b4b89d5b6ca1c"
+    },
+    {
+      "id": "iron-do-not",
+      "category": "ironing",
+      "title": "Jangan disetrika",
+      "meaning": "Penyetrikaan atau pengepresan tidak diperbolehkan. Jangan gunakan setrika pada pakaian tersebut.",
+      "asset": {
+        "source": "s2",
+        "file": "iron-do-not.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "do-not-iron.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "iron",
+      "prohibited": true,
+      "svgPath": "svg/core/ironing/iron-do-not.svg",
+      "sha256": "2a5f77c1a6123395e8452e10066118ad11fd5f09a843a68a5663abdff7d84c85"
+    },
+    {
+      "id": "professional-dryclean-p",
+      "category": "professional",
+      "title": "Dry cleaning profesional (P)",
+      "meaning": "Serahkan kepada jasa dry cleaning profesional untuk proses normal yang menggunakan perkloroetilena/tetrakloroetena atau hidrokarbon yang diizinkan.",
+      "asset": {
+        "source": "s2",
+        "file": "dryclean-petroleum.svg",
+        "reason": "Nama file dan deskripsi asli salah. Huruf yang tergambar adalah P, bukan instruksi petroleum-only."
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "dry-clean-tetrachloroethylene-solvent.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "professional"
+      ],
+      "modelKey": "professional-cleaner",
+      "note": "Bukan petunjuk untuk mencoba pelarut sendiri di rumah; penyedia profesional menentukan proses sesuai label.",
+      "svgPath": "svg/core/professional/professional-dryclean-p.svg",
+      "sha256": "b1aad83a575300e4bc7111816034e960a875b18bb25bddee2639b2a2bb9d2e99"
+    },
+    {
+      "id": "professional-dryclean-f",
+      "category": "professional",
+      "title": "Dry cleaning profesional (F)",
+      "meaning": "Serahkan kepada jasa dry cleaning profesional untuk proses normal dengan pelarut hidrokarbon yang diizinkan.",
+      "asset": {
+        "source": "s2",
+        "file": "dryclean-fluorocarbon.svg",
+        "reason": "Nama file dan deskripsi asli salah. Huruf F pada lingkaran mengacu pada proses hidrokarbon."
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "dry-clean-hydrocarbon-solvent.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "professional"
+      ],
+      "modelKey": "professional-cleaner",
+      "svgPath": "svg/core/professional/professional-dryclean-f.svg",
+      "sha256": "b9797a32a17b69fafa765c32854379ecf7f0911688cd9d1acf2871f75c064b3e"
+    },
+    {
+      "id": "professional-dryclean-do-not",
+      "category": "professional",
+      "title": "Jangan dry clean",
+      "meaning": "Pembersihan kering profesional dengan pelarut tidak diperbolehkan. Ikuti petunjuk perawatan lain pada label.",
+      "asset": {
+        "source": "s2",
+        "file": "dryclean-do-not.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "do-not-dry-clean.svg",
+          "reason": ""
+        }
+      ],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "professional-cleaner",
+      "prohibited": true,
+      "svgPath": "svg/core/professional/professional-dryclean-do-not.svg",
+      "sha256": "12900c2d646087d966744506f5040801181c27d06714594372dae5a213bad503"
+    },
+    {
+      "id": "professional-wetclean-normal",
+      "category": "professional",
+      "title": "Wet cleaning profesional (W)",
+      "meaning": "Pembersihan dengan air melalui proses normal oleh jasa wet cleaning profesional, bukan pencucian domestik biasa.",
+      "asset": {
+        "source": "s1",
+        "file": "professional-wet-cleaning.svg",
+        "reason": ""
+      },
+      "aliases": [],
+      "status": "core",
+      "standard": "ISO 3758:2023",
+      "referenceKeys": [
+        "ginetex",
+        "tables"
+      ],
+      "modelKey": "professional-cleaner",
+      "svgPath": "svg/core/professional/professional-wetclean-normal.svg",
+      "sha256": "e63942f0b45e7af8cab799e0d45e421b49141b24029158f1b5f81cb4c11a16a0"
+    },
+    {
+      "id": "professional-dryclean-a",
+      "category": "professional",
+      "title": "Dry cleaning profesional (A)",
+      "meaning": "Dalam diagram ASTM, A menunjukkan dry cleaning profesional dengan pelarut apa pun yang sesuai prosedur profesional.",
+      "asset": {
+        "source": "s2",
+        "file": "dryclean-any.svg",
+        "reason": ""
+      },
+      "aliases": [
+        {
+          "source": "s1",
+          "file": "dry-clean-any-solvent.svg",
+          "reason": ""
+        }
+      ],
+      "status": "supplemental",
+      "standard": "ASTM / panduan Amerika Utara",
+      "referenceKeys": [
+        "astm",
+        "canada"
+      ],
+      "modelKey": "professional-cleaner",
+      "note": "Simbol tambahan/legacy, tidak diprioritaskan untuk label ISO 3758:2023. Jangan gunakan pelarut di rumah.",
+      "svgPath": "svg/supplemental/professional/professional-dryclean-a.svg",
+      "sha256": "7ad8e7d46d8b3748a0f49bf9d75c5e72da72e179d492285d6398372373c77322"
+    }
+  ]
+}

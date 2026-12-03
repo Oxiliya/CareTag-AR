@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F5F8F7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/cards.css">
+  <title>CareTag AR</title>
+</head>
+<body data-card-size="compact" data-selection-empty="true">
+  <div class="cards-shell">
+    <nav class="cards-topbar controls" aria-label="Navigasi kartu">
+      <a class="cards-back" href="/"><svg class="cards-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Beranda</a>
+      <a class="cards-wordmark" href="/" aria-label="CareTag AR, beranda">CareTag <span>AR</span></a>
+    </nav>
+    <main class="cards-page">
+      <section class="print-intro controls" aria-labelledby="cardsTitle">
+        <p class="cards-eyebrow"><svg class="cards-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/><path d="M17.5 12h1"/></svg>KARTU SIAP CETAK</p>
+        <h1 id="cardsTitle">CareTag <span>AR</span></h1>
+        <p class="cards-description">Pilih kartu yang ingin Anda cetak dan pindai melalui kamera.</p>
+        <p class="cards-hero-meta"><span class="cards-count">6 kartu tersedia</span></p>
+      </section>
+    <section class="print-settings controls" aria-label="Pengaturan cetak">
+      <div class="print-options">
+        <label class="size-field" for="cardSize">
+          <span>Ukuran CareTag</span>
+          <select id="cardSize" aria-describedby="sizeInfo">
+            <option value="compact" selected>Ukuran kecil — 50 × 70 mm</option>
+            <option value="large">Ukuran standar — 70 × 100 mm</option>
+          </select>
+        </label>
+        <p id="sizeInfo" class="size-info" role="status">Marker 35 mm. Cocok untuk label pakaian berukuran kecil; uji pemindaian sebelum mencetak banyak.</p>
+      </div>
+      <div class="print-note">
+        <svg class="cards-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+        <div><strong>Ukuran kertas bebas · Skala 100%</strong><p>Pilih kertas sesuai printer, gunakan ukuran sebenarnya dan nonaktifkan header/footer. Potong pada garis putus-putus; jaga marker dan margin putih utuh.</p></div>
+      </div>
+    </section>
+    <section class="selection-toolbar controls" aria-label="Pilih kartu untuk dicetak">
+      <div class="selection-summary">
+        <h2>Pilih kartu</h2>
+        <p id="selectedCount" role="status" aria-live="polite">0 dari 6 kartu dipilih</p>
+      </div>
+      <div class="selection-actions">
+        <button id="selectAllCards" class="selection-button" type="button">Pilih semua</button>
+        <button id="clearCards" class="selection-button" type="button" disabled>Hapus pilihan</button>
+      </div>
+      <button id="printCards" class="print-button" type="button" disabled aria-describedby="selectedCount">
+        <svg class="cards-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/><path d="M17.5 12h1"/></svg>
+        <span id="printLabel">Cetak pilihan</span>
+      </button>
+    </section>
+    <p class="print-empty">Belum ada kartu yang dipilih. Kembali ke halaman CareTag AR untuk memilih kartu.</p>
+    <section class="sheet" aria-label="Daftar kartu CareTag">
+      <div class="card-item" data-card-id="CT001" data-selected="false">
+        <label class="card-choice controls">
+          <input type="checkbox" data-card-choice value="CT001">
+          <span>Pilih CT001</span>
+        </label>
+        <article class="card" data-tag-id="CT001">
+        <header>CareTag <b>AR</b> <strong>CT001</strong></header>
+        <p>Simulasi cuci tangan</p>
+        <div class="icons"><img src="/catalog/svg/core/washing/wash-hand.svg" alt="Cuci dengan tangan" title="Cuci dengan tangan"><img src="/catalog/svg/core/bleaching/bleach-do-not.svg" alt="Jangan gunakan pemutih" title="Jangan gunakan pemutih"><img src="/catalog/svg/core/drying/dry-tumble-do-not.svg" alt="Jangan gunakan pengering putar" title="Jangan gunakan pengering putar"><img src="/catalog/svg/core/drying/dry-flat.svg" alt="Keringkan secara mendatar" title="Keringkan secara mendatar"><img src="/catalog/svg/core/ironing/iron-low.svg" alt="Setrika suhu rendah" title="Setrika suhu rendah"><img src="/catalog/svg/core/professional/professional-dryclean-do-not.svg" alt="Jangan dry clean" title="Jangan dry clean"></div>
+        <img class="marker" src="/markers/ct001.svg" alt="Marker CT001">
+        <footer>Pindai CareTag · Kartu simulasi UAS</footer>
+        </article>
+      </div>
+      <div class="card-item" data-card-id="CT002" data-selected="false">
+        <label class="card-choice controls">
+          <input type="checkbox" data-card-choice value="CT002">
+          <span>Pilih CT002</span>
+        </label>
+        <article class="card" data-tag-id="CT002">
+        <header>CareTag <b>AR</b> <strong>CT002</strong></header>
+        <p>Simulasi cuci normal 30°C</p>
+        <div class="icons"><img src="/catalog/svg/core/washing/wash-normal-30.svg" alt="Cuci normal, maksimum 30°C" title="Cuci normal, maksimum 30°C"><img src="/catalog/svg/core/bleaching/bleach-non-chlorine.svg" alt="Hanya pemutih nonklorin" title="Hanya pemutih nonklorin"><img src="/catalog/svg/core/drying/dry-tumble-low.svg" alt="Pengering putar suhu rendah" title="Pengering putar suhu rendah"><img src="/catalog/svg/core/ironing/iron-low.svg" alt="Setrika suhu rendah" title="Setrika suhu rendah"><img src="/catalog/svg/core/professional/professional-dryclean-do-not.svg" alt="Jangan dry clean" title="Jangan dry clean"></div>
+        <img class="marker" src="/markers/ct002.svg" alt="Marker CT002">
+        <footer>Pindai CareTag · Kartu simulasi UAS</footer>
+        </article>
+      </div>
+      <div class="card-item" data-card-id="CT003" data-selected="false">
+        <label class="card-choice controls">
+          <input type="checkbox" data-card-choice value="CT003">
+          <span>Pilih CT003</span>
+        </label>
+        <article class="card" data-tag-id="CT003">
+        <header>CareTag <b>AR</b> <strong>CT003</strong></header>
+        <p>Simulasi cuci normal 40°C</p>
+        <div class="icons"><img src="/catalog/svg/core/washing/wash-normal-40.svg" alt="Cuci normal, maksimum 40°C" title="Cuci normal, maksimum 40°C"><img src="/catalog/svg/core/bleaching/bleach-any.svg" alt="Pemutih boleh digunakan" title="Pemutih boleh digunakan"><img src="/catalog/svg/core/drying/dry-tumble-normal.svg" alt="Pengering putar suhu normal" title="Pengering putar suhu normal"><img src="/catalog/svg/core/ironing/iron-medium.svg" alt="Setrika suhu sedang" title="Setrika suhu sedang"><img src="/catalog/svg/core/professional/professional-dryclean-p.svg" alt="Dry cleaning profesional (P)" title="Dry cleaning profesional (P)"></div>
+        <img class="marker" src="/markers/ct003.svg" alt="Marker CT003">
+        <footer>Pindai CareTag · Kartu simulasi UAS</footer>
+        </article>
+      </div>
+      <div class="card-item" data-card-id="CT004" data-selected="false">
+        <label class="card-choice controls">
+          <input type="checkbox" data-card-choice value="CT004">
+          <span>Pilih CT004</span>
+        </label>
+        <article class="card" data-tag-id="CT004">
+        <header>CareTag <b>AR</b> <strong>CT004</strong></header>
+        <p>Simulasi cuci lembut 40°C</p>
+        <div class="icons"><img src="/catalog/svg/core/washing/wash-gentle-40.svg" alt="Cuci lembut, maksimum 40°C" title="Cuci lembut, maksimum 40°C"><img src="/catalog/svg/core/bleaching/bleach-do-not.svg" alt="Jangan gunakan pemutih" title="Jangan gunakan pemutih"><img src="/catalog/svg/core/drying/dry-tumble-do-not.svg" alt="Jangan gunakan pengering putar" title="Jangan gunakan pengering putar"><img src="/catalog/svg/core/drying/dry-line.svg" alt="Jemur dengan digantung" title="Jemur dengan digantung"><img src="/catalog/svg/core/ironing/iron-medium.svg" alt="Setrika suhu sedang" title="Setrika suhu sedang"><img src="/catalog/svg/core/professional/professional-dryclean-f.svg" alt="Dry cleaning profesional (F)" title="Dry cleaning profesional (F)"></div>
+        <img class="marker" src="/markers/ct004.svg" alt="Marker CT004">
+        <footer>Pindai CareTag · Kartu simulasi UAS</footer>
+        </article>
+      </div>
+      <div class="card-item" data-card-id="CT005" data-selected="false">
+        <label class="card-choice controls">
+          <input type="checkbox" data-card-choice value="CT005">
+          <span>Pilih CT005</span>
+        </label>
+        <article class="card" data-tag-id="CT005">
+        <header>CareTag <b>AR</b> <strong>CT005</strong></header>
+        <p>Simulasi perawatan profesional</p>
+        <div class="icons"><img src="/catalog/svg/core/washing/wash-do-not.svg" alt="Jangan dicuci" title="Jangan dicuci"><img src="/catalog/svg/core/bleaching/bleach-do-not.svg" alt="Jangan gunakan pemutih" title="Jangan gunakan pemutih"><img src="/catalog/svg/core/drying/dry-tumble-do-not.svg" alt="Jangan gunakan pengering putar" title="Jangan gunakan pengering putar"><img src="/catalog/svg/core/ironing/iron-do-not.svg" alt="Jangan disetrika" title="Jangan disetrika"><img src="/catalog/svg/core/professional/professional-dryclean-p.svg" alt="Dry cleaning profesional (P)" title="Dry cleaning profesional (P)"></div>
+        <img class="marker" src="/markers/ct005.svg" alt="Marker CT005">
+        <footer>Pindai CareTag · Kartu simulasi UAS</footer>
+        </article>
+      </div>
+      <div class="card-item" data-card-id="CT006" data-selected="false">
+        <label class="card-choice controls">
+          <input type="checkbox" data-card-choice value="CT006">
+          <span>Pilih CT006</span>
+        </label>
+        <article class="card" data-tag-id="CT006">
+        <header>CareTag <b>AR</b> <strong>CT006</strong></header>
+        <p>Simulasi cuci sangat lembut 30°C</p>
+        <div class="icons"><img src="/catalog/svg/core/washing/wash-very-gentle-30.svg" alt="Cuci sangat lembut, maksimum 30°C" title="Cuci sangat lembut, maksimum 30°C"><img src="/catalog/svg/core/bleaching/bleach-do-not.svg" alt="Jangan gunakan pemutih" title="Jangan gunakan pemutih"><img src="/catalog/svg/core/drying/dry-flat.svg" alt="Keringkan secara mendatar" title="Keringkan secara mendatar"><img src="/catalog/svg/core/ironing/iron-do-not.svg" alt="Jangan disetrika" title="Jangan disetrika"><img src="/catalog/svg/core/professional/professional-wetclean-normal.svg" alt="Wet cleaning profesional (W)" title="Wet cleaning profesional (W)"></div>
+        <img class="marker" src="/markers/ct006.svg" alt="Marker CT006">
+        <footer>Pindai CareTag · Kartu simulasi UAS</footer>
+        </article>
+      </div>
+    </section>
+    </main>
+  </div>
+  <script src="/cards.js" defer></script>
+</body>
+</html>

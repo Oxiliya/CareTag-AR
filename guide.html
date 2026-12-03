@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F5F8F7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Panduan simbol perawatan — CareTag AR</title>
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="guide-topbar">
+      <a id="guideBack" class="guide-back" href="/" aria-label="Kembali ke beranda"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span>Beranda</span></a>
+      <a href="/" class="guide-wordmark" aria-label="CareTag AR, beranda">CareTag <span>AR</span></a>
+    </header>
+    <main id="guideMain">
+      <section class="guide-hero" aria-labelledby="guideTitle">
+        <div class="guide-hero-badge"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6.5A6 6 0 0 0 4 4.8V19a7 7 0 0 1 8 1.5 7 7 0 0 1 8-1.5V4.8a6 6 0 0 0-8 1.7ZM12 7v13"/></svg> REFERENSI LABEL</div>
+        <h1 id="guideTitle">Panduan simbol perawatan</h1>
+        <p>Pelajari arti simbol pada label pakaian, tanpa kamera.</p>
+        <div class="guide-hero-icons" aria-hidden="true">
+          <span><img src="/catalog/svg/core/washing/wash-hand.svg" alt=""></span>
+          <span><img src="/catalog/svg/core/bleaching/bleach-do-not.svg" alt=""></span>
+          <span><img src="/catalog/svg/core/drying/dry-flat.svg" alt=""></span>
+          <span><img src="/catalog/svg/core/ironing/iron-low.svg" alt=""></span>
+          <span><img src="/catalog/svg/core/professional/professional-dryclean-p.svg" alt=""></span>
+        </div>
+      </section>
+      <section id="guideLoading" class="guide-state" role="status">
+        <span class="guide-loader" aria-hidden="true"></span>
+        <p>Menyiapkan panduan simbol…</p>
+      </section>
+      <section id="guideError" class="guide-state" hidden aria-labelledby="guideErrorTitle">
+        <h2 id="guideErrorTitle" tabindex="-1">Panduan belum dapat dimuat</h2>
+        <p id="guideErrorMessage" role="alert">Periksa koneksi Anda, lalu coba lagi.</p>
+        <button id="guideRetry" class="guide-primary" type="button">Coba lagi</button>
+      </section>
+      <div id="guideContent" hidden>
+        <section class="guide-controls" aria-labelledby="guideFilterTitle">
+          <h2 id="guideFilterTitle" class="guide-label">Pilih kelompok simbol</h2>
+          <div id="guideStandards" class="guide-standards" role="group" aria-label="Kelompok simbol perawatan">
+            <button type="button" class="guide-standard" data-standard="core" aria-pressed="true">
+              <span class="guide-standard-title">Simbol utama<span class="guide-standard-count" id="isoCount"></span></span>
+              <small>Standar internasional</small>
+            </button>
+            <button type="button" class="guide-standard" data-standard="supplemental" aria-pressed="false">
+              <span class="guide-standard-title">Simbol tambahan<span class="guide-standard-count" id="astmCount"></span></span>
+              <small>Variasi label tertentu</small>
+            </button>
+          </div>
+          <div id="guideStandardNote" class="guide-standard-note" role="note"></div>
+          <label for="guideSearch" class="guide-label">Cari simbol</label>
+          <div class="guide-searchbox">
+            <svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.75" cy="10.75" r="6.75"/><path d="m16 16 4.25 4.25"/></svg>
+            <input id="guideSearch" type="search" placeholder="Contoh: 30°C, setrika, pemutih…" autocomplete="off" spellcheck="false">
+            <button type="button" id="guideClear" class="guide-clear" aria-label="Hapus pencarian" hidden><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+          </div>
+          <h2 class="guide-label">Kategori</h2>
+          <div id="guideCategories" class="guide-categories" role="group" aria-label="Filter kategori"></div>
+        </section>
+        <div class="guide-result-heading">
+          <h2>Daftar simbol</h2>
+          <p id="guideCount" role="status" aria-live="polite"></p>
+        </div>
+        <div id="guideResults"></div>
+        <section id="guideEmpty" class="guide-state guide-empty" hidden aria-labelledby="guideEmptyTitle">
+          <svg class="guide-empty-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.75" cy="10.75" r="6.75"/><path d="m16 16 4.25 4.25M8 10.75h5.5"/></svg>
+          <h3 id="guideEmptyTitle">Tidak ada simbol yang sesuai</h3>
+          <p>Coba kata kunci lain atau pilih kategori berbeda.</p>
+          <button type="button" class="guide-secondary" id="guideReset">Hapus filter</button>
+        </section>
+        <footer class="guide-footer">
+          <p><strong>Tetap ikuti label pakaian Anda.</strong> Panduan ini adalah referensi edukasi dari katalog CareTag, bukan sertifikasi resmi label atau pakaian.</p>
+          <a href="/" class="guide-secondary">Kembali ke beranda</a>
+        </footer>
+      </div>
+      <noscript><section class="guide-state"><h2>JavaScript tidak aktif</h2><p>Aktifkan JavaScript untuk membaca katalog simbol.</p><a href="/" class="guide-secondary">Kembali ke beranda</a></section></noscript>
+    </main>
+  </div>
+  <script type="module" src="/src/guide.js"></script>
+</body>
+</html>
