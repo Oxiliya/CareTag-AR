@@ -35,6 +35,12 @@ try{
  assert.equal(await page.locator('#frozen').evaluate(c=>c.toDataURL()),snapshot);
  await page.locator('#prev').click();
  assert.equal(await page.locator('#count').textContent(),(n-1)+' / '+n);
+ if(id==='ct001'){
+   assert.equal(await page.locator('#title').textContent(),'Setrika suhu rendah');
+   const meaning=await page.locator('#meaning').textContent();
+   assert.match(meaning,/Dalam standar internasional, suhu pelat setrika maksimum 120°C/);
+   assert.doesNotMatch(meaning,/\bISO\b/i);
+ }
  await page.waitForTimeout(400);
  assert.equal(await page.locator('#frozen').evaluate(c=>c.toDataURL()),snapshot);
  await page.screenshot({path:'../work/'+id+'-locked.png'});

@@ -29,8 +29,7 @@ export async function loadGuideData({signal}={}){
   }
 }
 
-// Keep the validated catalogue unchanged. Expand technical terms only in the
-// guide's presentation so readers can follow the advice without knowing acronyms.
+// Expand technical terms for both the guide and scan results at display time.
 export function guideDisplayText(value){
   if(typeof value!=='string')return '';
   const text=value

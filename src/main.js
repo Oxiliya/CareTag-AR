@@ -1,5 +1,6 @@
 import './style.css';
 import {loadData} from './data.js';
+import {guideDisplayText} from './guide-data.js';
 import {Session,coverAnchor} from './session.js';
 import {Scanner} from './scanner.js';
 
@@ -180,7 +181,8 @@ function render(){
   const tag=candidate.tag,symbol=data.symbols.get(tag.symbolIds[locked?session.index:0]),category=data.categories.get(symbol.category);
   const url='/catalog/'+symbol.svgPath;
   if($('symbol').getAttribute('src')!==url)$('symbol').src=url;
-  if($('symbol').alt!==symbol.title)$('symbol').alt=symbol.title;
+  const title=guideDisplayText(symbol.title);
+  if($('symbol').alt!==title)$('symbol').alt=title;
   text('floatCategory',category);
   const frame=locked?candidate.frame:{width:$('video').videoWidth,height:$('video').videoHeight};
   setAnchor(candidate.anchor,frame.width,frame.height);
@@ -192,7 +194,7 @@ function render(){
   const count=tag.symbolIds.length,index=session.index;
   text('category',category);text('count',(index+1)+' / '+count);
   text('slidePosition','Petunjuk '+(index+1)+' dari '+count+'. '+category+'. ');
-  text('title',symbol.title);text('meaning',symbol.meaning);
+  text('title',title);text('meaning',guideDisplayText(symbol.meaning));
   show('navigation',count>1);show('swipeHint',count>1);
   const focused=document.activeElement;
   disable('prev',index===0);disable('next',index===count-1);
