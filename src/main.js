@@ -145,7 +145,7 @@ async function start(){
 }
 function home(restoreFocus=true){
   dispose();clearFrame();message='';lockFeedback='';paused=false;session.home();
-  render();if(restoreFocus)focus(session.source==='photo'?'choosePhoto':'start');
+  render();if(restoreFocus)focus('start');
 }
 function pause(){
   if(!activeStates.has(session.state))return;
@@ -198,7 +198,7 @@ function render(){
   if(state==='HOME')return;
   const photo=session.source==='photo';
   const readingPhoto=photo&&!locked;
-  show('scannerGallery',!photo);
+  show('scannerGallery',!photo&&!locked);
   show('photoPanel',readingPhoto);show('camera',!readingPhoto);
   $('camera').classList.toggle('photo',photo);
   show('searchPanel',!photo&&(state==='SEARCHING'||state==='ERROR'));
@@ -242,7 +242,6 @@ function render(){
     return;
   }
   const count=tag.symbolIds.length,index=session.index;
-  text('rescanLabel',photo?'Pilih foto lain':'Pindai ulang');
   text('category',category);text('count',(index+1)+' / '+count);
   text('slidePosition','Petunjuk '+(index+1)+' dari '+count+'. '+category+'. ');
   text('title',title);text('meaning',guideDisplayText(symbol.meaning));
@@ -259,9 +258,8 @@ function move(dir){
   const old=session.index;session.move(dir);
   if(session.index!==old)render();
 }
-for(const id of ['start','retry'])$(id).addEventListener('click',start);
-for(const id of ['choosePhoto','scannerPhoto','photoRetry'])$(id).addEventListener('click',choosePhoto);
-$('rescan').addEventListener('click',()=>session.source==='photo'?choosePhoto():start());
+for(const id of ['start','retry','rescan'])$(id).addEventListener('click',start);
+for(const id of ['scannerPhoto','photoRetry'])$(id).addEventListener('click',choosePhoto);
 $('photoInput').addEventListener('change',event=>{
   const input=event.currentTarget;
   const file=input.files[0];

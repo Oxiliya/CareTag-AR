@@ -50,8 +50,21 @@ async function choose(page, button, file) {
   await (await openPicker(page, button)).setFiles(file);
 }
 
+// Wait for the test camera's denial before using the gallery, so a late
+// permission response can't mask an unintended second camera request.
+async function enterScanner(page, button) {
+  const requests = await page.evaluate(() => window.cameraRequests);
+  await page.locator(button).click();
+  await page.locator('#retry').waitFor({state: 'visible'});
+  assert.match(await page.locator('#searchText').innerText(), /izin kamera ditolak/i);
+  assert.equal(await page.locator('#scannerPhoto').isVisible(), true);
+  assert.equal(await page.evaluate(() => window.cameraRequests), requests + 1);
+}
+
 async function expectCard(page, card) {
   await page.locator('#resultPanel').waitFor({state: 'visible'});
+  assert.equal(await page.locator('#rescan').innerText(), 'Pindai ulang');
+  assert.equal(await page.getByRole('button', {name: /galeri|pilih foto/i}).count(), 0);
   assert.equal(await page.locator('#tagId').innerText(), card.id);
   assert.equal(await page.locator('#count').innerText(), `1 / ${card.symbolIds.length}`);
   const first = catalog.symbols.find(symbol => symbol.id === card.symbolIds[0]);
@@ -82,17 +95,21 @@ try {
     }
   });
 
+  assert.equal(await page.getByRole('button', {name: /galeri|pilih foto/i}).count(), 0);
+  assert.equal(await page.evaluate(() => window.cameraRequests), 0);
   for (const [index, card] of cards.entries()) {
     const portrait = index % 2 === 0;
     const file = await photo(page, [card.id], portrait ? 'image/jpeg' : 'image/png', portrait);
-    await choose(page, index === 0 ? '#choosePhoto' : '#rescan', file);
+    await enterScanner(page, index === 0 ? '#start' : '#rescan');
+    await choose(page, '#scannerPhoto', file);
     await expectCard(page, card);
     const ratio = await page.locator('#frozen').evaluate(canvas => canvas.width / canvas.height);
     assert.ok(Math.abs(ratio - (portrait ? 0.75 : 4 / 3)) < 0.01, 'snapshot must preserve the photo aspect ratio');
     await page.locator('#next').click();
     assert.equal(await page.locator('#count').innerText(), `2 / ${card.symbolIds.length}`);
     if (index === 0) {
-      await choose(page, '#rescan', file);
+      await enterScanner(page, '#rescan');
+      await choose(page, '#scannerPhoto', file);
       await expectCard(page, card);
     }
   }
@@ -103,8 +120,10 @@ try {
     [{name: 'rusak.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('unreadable')}, /dibuka|format/i],
     [{name: 'kosong.png', mimeType: 'image/png', buffer: Buffer.alloc(0)}, /dibuka|format|kosong/i],
   ];
+  await enterScanner(page, '#rescan');
+  const requestsBeforeRetry = await page.evaluate(() => window.cameraRequests);
   for (const [index, [file, expectedMessage]] of unreadable.entries()) {
-    await choose(page, index === 0 ? '#rescan' : '#photoRetry', file);
+    await choose(page, index === 0 ? '#scannerPhoto' : '#photoRetry', file);
     await page.locator('#photoRetry').waitFor({state: 'visible'});
     assert.match(await page.locator('#photoMessage').innerText(), expectedMessage);
     assert.equal(await page.locator('#resultPanel').isVisible(), false);
@@ -114,16 +133,10 @@ try {
   await expectCard(page, cards[0]);
   await page.locator('#back').click();
   assert.equal(await page.locator('#home').isVisible(), true);
-  assert.equal(await page.evaluate(() => window.cameraRequests), 0);
+  assert.equal(await page.locator('#start').evaluate(button => document.activeElement === button), true);
+  assert.equal(await page.evaluate(() => window.cameraRequests), requestsBeforeRetry);
 
   const sample = await photo(page, [cards[0].id]);
-  await page.locator('#start').click();
-  await page.locator('#retry').waitFor({state: 'visible'});
-  assert.match(await page.locator('#searchText').innerText(), /izin kamera ditolak/i);
-  await choose(page, '#scannerPhoto', sample);
-  await expectCard(page, cards[0]);
-  assert.equal(await page.evaluate(() => window.cameraRequests), 1);
-  await page.locator('#back').click();
 
   await page.evaluate(() => {
     navigator.mediaDevices.getUserMedia = async () => {
@@ -149,7 +162,7 @@ try {
   assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
   await choose(page, '#scannerPhoto', sample);
   await expectCard(page, cards[0]);
-  assert.equal(await page.evaluate(() => window.cameraRequests), 2);
+  assert.equal(await page.evaluate(() => window.cameraRequests), requestsBeforeRetry + 1);
   await page.locator('#back').click();
 
   await page.locator('#start').click();
@@ -160,7 +173,7 @@ try {
   assert.equal(await page.locator('#retry').innerText(), 'Lanjutkan pindai');
   await choose(page, '#scannerPhoto', sample);
   await expectCard(page, cards[0]);
-  assert.equal(await page.evaluate(() => window.cameraRequests), 3);
+  assert.equal(await page.evaluate(() => window.cameraRequests), requestsBeforeRetry + 2);
   assert.deepEqual(unexpectedRequests, [], 'gallery must process images locally');
   assert.deepEqual(errors, []);
   console.log('PASS gallery: six cards, JPEG/PNG, retries, denied/paused/active camera to photo, canceled picker, no uploads or camera restart');

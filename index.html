@@ -18,7 +18,6 @@
       <h1 id="homeTitle">Kenali cara merawat pakaian.</h1>
       <p>Arahkan kamera ke kartu CareTag atau pilih fotonya dari galeri. Geser hasilnya untuk membaca tiap petunjuk perawatan.</p>
       <button id="start" class="primary"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4M7 12h10"/></svg> Mulai pindai</button>
-      <button id="choosePhoto" class="secondary"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-6 5 7"/></svg> Pilih dari galeri</button>
       <a id="guideLink" class="secondary guide-link" href="/guide.html"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6.5A6 6 0 0 0 4 4.8V19a7 7 0 0 1 8 1.5 7 7 0 0 1 8-1.5V4.8a6 6 0 0 0-8 1.7ZM12 7v13"/></svg><span>Panduan simbol</span></a>
       <p class="footnote">Gunakan satu kartu CT001–CT006 per foto. Untuk label pakaian sendiri, cocokkan gambarnya di Panduan simbol.</p>
       <a href="/cards.html" class="print-link">Lihat kartu CareTag untuk dicetak ↗</a>
@@ -52,8 +51,7 @@
         <div class="row"><span class="chip success">✓ Marker ditemukan</span><span id="detectedCount" class="counter"></span></div>
         <h2 id="detectedTitle" tabindex="-1"></h2><p>Pastikan CareTag terlihat jelas. Kunci untuk membaca semua petunjuk tanpa menahan arah kamera.</p>
         <p id="lockHint" class="notice warning" role="status" hidden></p>
-        <button id="lock" class="primary" aria-describedby="lockNote" disabled><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg> <span id="lockLabel">Kunci CareTag</span></button>
-        <small id="lockNote" class="footnote">Kamera berhenti setelah CareTag terkunci.</small>
+        <button id="lock" class="primary" disabled><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg> <span id="lockLabel">Kunci CareTag</span></button>
       </section>
       <section id="resultPanel" class="panel" aria-labelledby="title" hidden>
         <div class="row"><span class="chip" id="category"></span><span id="count" class="counter"></span></div>
@@ -64,7 +62,7 @@
           <button class="arrow" id="next" aria-label="Petunjuk berikutnya">›</button>
         </div>
         <small id="swipeHint" class="footnote">Geser petunjuk atau gunakan panah.</small>
-        <button id="rescan" class="secondary"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-6V4m0 7h-7"/></svg> <span id="rescanLabel">Pindai ulang</span></button>
+        <button id="rescan" class="secondary"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-6V4m0 7h-7"/></svg> Pindai ulang</button>
       </section>
       <div id="scannerGallery" class="scanner-actions" hidden>
         <button id="scannerPhoto" type="button" class="secondary"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-6 5 7"/></svg> Pilih dari galeri</button>

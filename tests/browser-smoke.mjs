@@ -24,9 +24,15 @@ try{
  assert.equal(await page.locator('#tagId').textContent(),id.toUpperCase());
  assert.equal(await page.locator('#detectedCount').textContent(),n+' petunjuk');
  assert.equal(await page.locator('#resultPanel').isVisible(),false);
+ assert.equal(await page.locator('#scannerPhoto').isVisible(),true);
+ const buttonGap=await page.locator('#scannerPhoto').evaluate(button=>
+   button.getBoundingClientRect().top-document.getElementById('lock').getBoundingClientRect().bottom);
+ assert.ok(buttonGap>=8&&buttonGap<=12,'the gallery action should sit just below the lock button');
  await page.screenshot({path:'../work/'+id+'-detected.png'});
  await page.locator('#lock').click();
  await page.locator('#resultPanel').waitFor({state:'visible'});
+ assert.equal(await page.locator('#scannerPhoto').isVisible(),false);
+ assert.equal(await page.locator('#rescan').innerText(),'Pindai ulang');
  assert.equal(await page.locator('#count').textContent(),'1 / '+n);
  assert.equal(await page.locator('#video').evaluate(v=>v.srcObject),null);
  const snapshot=await page.locator('#frozen').evaluate(c=>c.toDataURL());
