@@ -2,11 +2,12 @@
 
 CareTag AR adalah aplikasi web yang kami buat untuk membantu membaca simbol perawatan pada label pakaian. Simbol yang bentuknya mirip bisa punya arti berbeda. Pada gambar setrika, misalnya, jumlah titik menunjukkan batas suhu yang dianjurkan.
 
-Ada dua cara memakai aplikasi ini. Untuk belajar lewat contoh, pindai salah satu kartu CareTag dengan kamera ponsel. Untuk mencari arti simbol pada baju sendiri, buka **Panduan simbol** dan cocokkan gambar di label dengan gambar di katalog. Setiap simbol disertai penjelasan dalam bahasa Indonesia.
+Untuk belajar lewat contoh, pindai salah satu kartu CareTag dengan kamera ponsel atau pilih fotonya dari galeri. Untuk mencari arti simbol pada baju sendiri, buka **Panduan simbol** dan cocokkan gambar di label dengan gambar di katalog. Setiap simbol disertai penjelasan dalam bahasa Indonesia.
 
 ## Fitur
 
 - **Pindai kartu CareTag.** Kamera mengenali pola hitam putih pada enam kartu yang kami siapkan, dari CT001 sampai CT006. Setelah kartu terdeteksi, ketuk **Kunci CareTag**. Gambar akan tetap di layar, jadi ponsel bisa diturunkan sambil menggeser petunjuk satu per satu.
+- **Pilih dari galeri.** Kalau kartunya sudah tersimpan di ponsel, pilih foto atau tangkapan layarnya dari beranda. Pastikan seluruh pola hitam putih pada satu kartu terlihat. Foto diproses langsung di perangkat, lalu petunjuk perawatannya terbuka.
 - **Panduan simbol.** Ada 41 simbol untuk pencucian, pemutihan, pengeringan, penyetrikaan, dan perawatan profesional. Cari dengan kata seperti `setrika` atau `30°C`, atau pilih kategori untuk melihat simbol yang sejenis. Panduan ini bisa dibuka tanpa kamera.
 - **Kartu siap cetak.** Dari beranda, buka **Lihat kartu CareTag untuk dicetak**, pilih kartu dan ukurannya, lalu tekan **Cetak pilihan**. Gunakan skala cetak 100% agar ukurannya sesuai. Untuk mencoba pemindai tanpa mencetak, tampilkan kartu di layar komputer dan pindai dari ponsel.
 

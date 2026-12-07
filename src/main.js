@@ -1,8 +1,8 @@
 import './style.css';
 import {loadData} from './data.js';
 import {guideDisplayText} from './guide-data.js';
-import {Session,coverAnchor} from './session.js';
-import {Scanner} from './scanner.js';
+import {Session,frameAnchor} from './session.js';
+import {Scanner,scanPhoto} from './scanner.js';
 
 const $=id=>document.getElementById(id);
 const session=new Session();
@@ -53,7 +53,7 @@ function fail(error){
 function mapAnchor(anchor,width,height){
   const box=$('camera'),w=box.clientWidth,h=box.clientHeight;
   if(!anchor||!(width>0&&height>0&&w>0&&h>0))return null;
-  const mapped=coverAnchor(anchor,width,height,w,h);
+  const mapped=frameAnchor(anchor,width,height,w,h,session.source==='photo'?'contain':'cover');
   return Number.isFinite(mapped.x)&&Number.isFinite(mapped.y)?{...mapped,w,h}:null;
 }
 function isVisibleCandidate(candidate){
@@ -85,6 +85,43 @@ function updateTracking(candidate){
     setAnchor(visible.anchor,$('video').videoWidth,$('video').videoHeight);
   }
 }
+async function loadCatalog(signal){
+  if(data)return data;
+  const loaded=await loadData({signal});
+  if(!signal.aborted)data=loaded;
+  return loaded;
+}
+function choosePhoto(){
+  $('photoInput').click();
+}
+async function openPhoto(file){
+  dispose();clearFrame();session.start('photo');message='';lockFeedback='';paused=false;
+  render();focus('photoTitle');
+  const id=epoch;
+  dataAbort=new AbortController();
+  const {signal}=dataAbort;
+  try{
+    const catalog=await loadCatalog(signal);
+    if(id!==epoch)return;
+    const result=await scanPhoto(file,catalog.tags,signal);
+    if(id!==epoch)return;
+    const frame=$('frozen');
+    frame.width=result.canvas.width;
+    frame.height=result.canvas.height;
+    const context=frame.getContext('2d');
+    if(!context)throw Error('Foto tidak bisa ditampilkan di browser ini.');
+    context.drawImage(result.canvas,0,0);
+    session.finishPhoto(result,{width:frame.width,height:frame.height});
+    render();focus('title');
+  }catch(error){
+    if(id!==epoch)return;
+    clearFrame();session.error();
+    message=error.message||'Foto belum bisa dibaca. Coba pilih foto lain.';
+    render();focus('photoTitle');
+  }finally{
+    if(id===epoch)dataAbort=null;
+  }
+}
 async function start(){
   if(activeStates.has(session.state))return;
   dispose();clearFrame();session.start();message='';lockFeedback='';paused=false;
@@ -92,12 +129,10 @@ async function start(){
   const id=epoch;
   try{
     if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('Akses kamera tidak tersedia.');
-    if(!data){
-      dataAbort=new AbortController();
-      const loaded=await loadData({signal:dataAbort.signal});
-      if(id!==epoch)return;
-      data=loaded;dataAbort=null;
-    }
+    dataAbort=new AbortController();
+    await loadCatalog(dataAbort.signal);
+    if(id!==epoch)return;
+    dataAbort=null;
     const active=new Scanner($('video'),data.tags,candidate=>{
       if(id===epoch)updateTracking(candidate);
     },error=>{if(id===epoch)fail(error)});
@@ -107,7 +142,7 @@ async function start(){
 }
 function home(restoreFocus=true){
   dispose();clearFrame();message='';lockFeedback='';paused=false;session.home();
-  render();if(restoreFocus)focus('start');
+  render();if(restoreFocus)focus(session.source==='photo'?'choosePhoto':'start');
 }
 function pause(){
   if(!activeStates.has(session.state))return;
@@ -158,16 +193,27 @@ function render(){
   const hasPreview=!!candidate&&(locked||candidate.stable)&&state!=='ERROR';
   show('home',state==='HOME');show('scanner',state!=='HOME');
   if(state==='HOME')return;
-  show('searchPanel',state==='SEARCHING'||state==='ERROR');
+  const photo=session.source==='photo';
+  const readingPhoto=photo&&!locked;
+  show('photoPanel',readingPhoto);show('camera',!readingPhoto);
+  $('camera').classList.toggle('photo',photo);
+  show('searchPanel',!photo&&(state==='SEARCHING'||state==='ERROR'));
   show('detectedPanel',state==='DETECTED'||state==='LOCKING');show('resultPanel',locked);
+  if(readingPhoto){
+    const failed=state==='ERROR';
+    text('photoTitle',failed?'Foto belum bisa dipindai':'Sedang membaca foto…');
+    text('photoMessage',failed?message:'Mencari pola CareTag pada foto yang dipilih.');
+    show('photoRetry',failed);
+    return;
+  }
   show('video',live);show('frozen',locked);show('floating',hasPreview);
   show('reticle',state==='SEARCHING'&&ready);show('cameraPlaceholder',state==='ERROR'||(live&&!ready));
   $('camera').classList.toggle('live',live);$('camera').classList.toggle('inactive',state==='ERROR');
   const status={SEARCHING:ready?(candidate?'Menstabilkan marker…':'Mencari CareTag…'):'Menyiapkan kamera…',DETECTED:'CareTag terdeteksi',LOCKING:'Mengunci CareTag…',LOCKED:'CareTag terkunci',ERROR:paused?'Pemindaian dijeda':'Kamera atau data bermasalah'}[state];
-  text('status',status);
+  text('status',photo?'CareTag terbaca':status);
   show('statusGlyph',!locked);show('statusLock',locked);
   text('statusGlyph',state==='ERROR'?'!':state==='DETECTED'?'✓':'●');
-  text('cameraMode',locked?'Gambar terkunci':state==='ERROR'?'Kamera tidak aktif':ready?'Kamera aktif':'Menyiapkan kamera');
+  text('cameraMode',photo?'Foto dari galeri':locked?'Gambar terkunci':state==='ERROR'?'Kamera tidak aktif':ready?'Kamera aktif':'Menyiapkan kamera');
   text('cameraPrompt',state==='ERROR'?'Kamera tidak aktif':'Izinkan kamera jika diminta');
   text('tagId',hasPreview?candidate.tag.id:'—');
   text('searchChip',state==='ERROR'?(paused?'Pemindaian dijeda':'Akses kamera / data'):'Pemindaian');
@@ -192,6 +238,7 @@ function render(){
     return;
   }
   const count=tag.symbolIds.length,index=session.index;
+  text('rescanLabel',photo?'Pilih foto lain':'Pindai ulang');
   text('category',category);text('count',(index+1)+' / '+count);
   text('slidePosition','Petunjuk '+(index+1)+' dari '+count+'. '+category+'. ');
   text('title',title);text('meaning',guideDisplayText(symbol.meaning));
@@ -208,7 +255,15 @@ function move(dir){
   const old=session.index;session.move(dir);
   if(session.index!==old)render();
 }
-for(const id of ['start','rescan','retry'])$(id).addEventListener('click',start);
+for(const id of ['start','retry'])$(id).addEventListener('click',start);
+for(const id of ['choosePhoto','photoRetry'])$(id).addEventListener('click',choosePhoto);
+$('rescan').addEventListener('click',()=>session.source==='photo'?choosePhoto():start());
+$('photoInput').addEventListener('change',event=>{
+  const input=event.currentTarget;
+  const file=input.files[0];
+  input.value='';
+  if(file)openPhoto(file);
+});
 $('back').addEventListener('click',()=>home());$('lock').addEventListener('click',lock);
 $('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
 $('resultPanel').addEventListener('keydown',e=>{

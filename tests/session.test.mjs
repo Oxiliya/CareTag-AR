@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {Session,StableTarget,coverAnchor} from '../src/session.js';
+import {Session,StableTarget,coverAnchor,frameAnchor} from '../src/session.js';
 import {validateData} from '../src/data.js';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const catalog=read('public/catalog/symbols.json'),tags=read('public/caretags.json');
@@ -49,4 +49,22 @@ test('TC-07: frame invalid dan kandidat salah tidak dikunci',()=>{
 test('Anchor konsisten untuk crop dan ukuran frame sama',()=>{
   assert.deepEqual(coverAnchor({x:.5,y:.5},640,480,320,240),{x:.5,y:.5});
   assert.deepEqual(coverAnchor({x:.25,y:.5},640,480,480,480),{x:1/6,y:.5});
+});
+test('Foto potret ditampilkan utuh dan posisi marker mengikuti ruang di sisi foto',()=>{
+  assert.deepEqual(frameAnchor({x:0,y:.25},300,600,400,300,'contain'),{x:.3125,y:.25});
+});
+test('Hasil foto yang dibatalkan tidak dapat menggantikan sesi kamera berikutnya',()=>{
+  const s=new Session();
+  const frame={width:360,height:640};
+  s.start('photo');
+  s.home();
+  s.start();
+  s.finishPhoto(target(ct1),frame);
+  assert.equal(s.state,'SEARCHING');
+  assert.equal(s.locked,null);
+  s.start('photo');
+  s.finishPhoto(target(ct2),frame);
+  assert.equal(s.state,'LOCKED');
+  assert.equal(s.locked.tag,ct2);
+  assert.equal(s.index,0);
 });

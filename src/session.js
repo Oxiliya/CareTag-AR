@@ -1,6 +1,10 @@
 export class Session {
-  state='HOME'; candidate=null; locked=null; index=0;
-  start(){this.clear();this.state='SEARCHING'}
+  state='HOME'; source='camera'; candidate=null; locked=null; index=0;
+  start(source='camera'){
+    this.clear();
+    this.source=source;
+    this.state=source==='photo'?'READING_PHOTO':'SEARCHING';
+  }
   clear(){this.candidate=null;this.locked=null;this.index=0}
   home(){this.clear();this.state='HOME'}
   error(){this.clear();this.state='ERROR'}
@@ -9,7 +13,14 @@ export class Session {
   finishLock(candidate,frame){
     if(this.state!=='LOCKING')return false;
     if(!candidate?.stable||candidate.tag.id!==this.candidate?.tag.id||!frame||!Number.isFinite(frame.width)||frame.width<=0||!Number.isFinite(frame.height)||frame.height<=0){this.candidate=null;this.state='SEARCHING';return false}
-    this.locked={tag:candidate.tag,anchor:{...candidate.anchor},frame};this.candidate=null;this.index=0;this.state='LOCKED';return true
+    this.setResult(candidate,frame);return true
+  }
+  finishPhoto(candidate,frame){
+    if(this.state==='READING_PHOTO')this.setResult(candidate,frame);
+  }
+  setResult({tag,anchor},frame){
+    this.locked={tag,anchor:{...anchor},frame};
+    this.candidate=null;this.index=0;this.state='LOCKED';
   }
   move(dir){if(this.state!=='LOCKED'||(dir!==1&&dir!==-1))return;this.index=Math.max(0,Math.min(this.locked.tag.symbolIds.length-1,this.index+dir))}
 }
@@ -25,7 +36,8 @@ export class StableTarget {
     return {...item,stable:this.samples>=this.minSamples&&now-this.since>=this.duration}
   }
 }
-export function coverAnchor(anchor,sourceWidth,sourceHeight,boxWidth,boxHeight){
-  const scale=Math.max(boxWidth/sourceWidth,boxHeight/sourceHeight);
+export function frameAnchor(anchor,sourceWidth,sourceHeight,boxWidth,boxHeight,fit){
+  const scale=(fit==='contain'?Math.min:Math.max)(boxWidth/sourceWidth,boxHeight/sourceHeight);
   return {x:((anchor.x*sourceWidth-sourceWidth/2)*scale+boxWidth/2)/boxWidth,y:((anchor.y*sourceHeight-sourceHeight/2)*scale+boxHeight/2)/boxHeight};
 }
+export {frameAnchor as coverAnchor};

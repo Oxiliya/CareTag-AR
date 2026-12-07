@@ -83,6 +83,53 @@ async function trackingData(tags,signal){
   return {cameraData:new Uint8Array(cameraData),patterns};
 }
 
+async function loadTrackingAssets(tags,signal){
+  if(!window.WebAssembly)throw Error('Browser ini belum mendukung pelacakan marker berbasis WebAssembly.');
+  const [,assets]=await bounded(Promise.all([libraries(),trackingData(tags,signal)]),signal,20000,'Aset pemindaian gagal dimuat. Coba lagi.');
+  assertActive(signal);
+  return assets;
+}
+
+async function openTracker(assets,tags,signal,size){
+  const context=new window.THREEx.ArToolkitContext({
+    cameraParametersUrl:assets.cameraData,detectionMode:'mono',patternRatio:.5,
+    maxDetectionRate:30,canvasWidth:size,canvasHeight:size
+  });
+  // AR.js queues the controller's load event after context.init returns.
+  // A single photo can finish before that event, so wait before allowing disposal.
+  const init=new Promise(resolve=>context.init(()=>{
+    const controller=context.arController;
+    function loaded(){
+      controller.removeEventListener('load',loaded);
+      resolve(context);
+    }
+    controller.addEventListener('load',loaded);
+  }));
+  await bounded(init,signal,15000,'Pelacakan marker gagal disiapkan.',disposeContext);
+  try{
+    const controller=context.arController,markerTags=new Map();
+    assertActive(signal);
+    for(const [index,tag] of tags.entries()){
+      const markerId=await controller.loadMarker(assets.patterns[index]+'\n');
+      assertActive(signal);
+      if(!Number.isInteger(markerId)||markerId<0||markerTags.has(markerId))throw Error('Pola marker tidak dapat didaftarkan.');
+      controller.trackPatternMarkerId(markerId,1);
+      markerTags.set(markerId,tag);
+    }
+    return {context,markerTags};
+  }catch(error){
+    disposeContext(context);
+    throw error;
+  }
+}
+
+function readMarker(event,markerTags,frame){
+  const marker=event.data?.marker,tag=markerTags.get(marker?.idPatt);
+  if(!tag||!Number.isFinite(marker.cfPatt)||marker.cfPatt<.75)return null;
+  const anchor=markerAnchor(marker.pos,frame);
+  return anchor?{tag,anchor,confidence:marker.cfPatt,area:marker.area}:null;
+}
+
 // A square tracker accommodates portrait or landscape camera feeds without
 // stretching the marker. Report anchors in the original camera image's coordinates.
 export function fitFrame(width,height,size=SCAN_SIZE){
@@ -98,6 +145,83 @@ export function markerAnchor(position,frame){
   return {x,y};
 }
 
+const PHOTO_SIZE=960;
+
+async function decodePhoto(file,signal){
+  const unsupported='Foto tidak dapat dibuka. Coba pilih gambar JPG, PNG, atau WebP.';
+  if(!file?.size||(file.type&&!file.type.startsWith('image/')))throw Error(unsupported);
+  const image=new Image();
+  const url=URL.createObjectURL(file);
+  try{
+    const loaded=new Promise((resolve,reject)=>{
+      image.onload=resolve;
+      image.onerror=()=>reject(Error(unsupported));
+      image.src=url;
+    });
+    await bounded(loaded,signal,20000,'Foto terlalu lama dibuka. Coba pilih gambar yang lebih kecil.');
+    assertActive(signal);
+    if(!image.naturalWidth||!image.naturalHeight)throw Error(unsupported);
+    const scale=Math.min(1,PHOTO_SIZE/Math.max(image.naturalWidth,image.naturalHeight));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+    const ctx=canvas.getContext('2d',{alpha:false});
+    if(!ctx)throw Error('Browser ini tidak dapat membaca gambar.');
+    ctx.fillStyle='white';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(image,0,0,canvas.width,canvas.height);
+    return canvas;
+  }finally{
+    image.onload=image.onerror=null;
+    image.removeAttribute('src');
+    URL.revokeObjectURL(url);
+  }
+}
+
+// A still image needs a single detection. The live scanner's stability gate
+// deliberately requires different video frames and is unnecessary here.
+export async function scanPhoto(file,tags,signal){
+  assertActive(signal);
+  const canvas=await decodePhoto(file,signal);
+  const assets=await loadTrackingAssets(tags,signal);
+  assertActive(signal);
+  const {context,markerTags}=await openTracker(assets,tags,signal,PHOTO_SIZE);
+  const input=document.createElement('canvas');
+  try{
+    assertActive(signal);
+    input.width=input.height=PHOTO_SIZE;
+    const ctx=input.getContext('2d',{alpha:false});
+    if(!ctx)throw Error('Browser ini tidak dapat membaca gambar.');
+    // Keep a light border even if the selected image is a tightly cropped marker.
+    const margin=12;
+    const frame=fitFrame(canvas.width,canvas.height,PHOTO_SIZE-2*margin);
+    frame.x+=margin;
+    frame.y+=margin;
+    ctx.fillStyle='white';
+    ctx.fillRect(0,0,PHOTO_SIZE,PHOTO_SIZE);
+    ctx.drawImage(canvas,frame.x,frame.y,frame.width,frame.height);
+    const matches=[];
+    const onMarker=event=>{
+      const candidate=readMarker(event,markerTags,frame);
+      if(candidate)matches.push(candidate);
+    };
+    const controller=context.arController;
+    controller.addEventListener('getMarker',onMarker);
+    try{
+      context.update(input);
+    }finally{
+      controller.removeEventListener('getMarker',onMarker);
+    }
+    if(!matches.length)throw Error('CareTag belum terbaca. Pilih foto yang menampilkan seluruh pola kotak pada kartu.');
+    if(matches.length>1)throw Error('Ada beberapa CareTag dalam foto. Potong foto hingga hanya satu kartu yang terlihat, lalu coba lagi.');
+    const {tag,anchor}=matches[0];
+    return {tag,anchor,canvas};
+  }finally{
+    disposeContext(context);
+    input.width=input.height=0;
+  }
+}
+
 export class Scanner {
   constructor(video,tags,onTarget,onError){
     Object.assign(this,{video,tags,onTarget,onError});
@@ -109,8 +233,7 @@ export class Scanner {
     const signal=this.abort.signal;
     try{
       if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('Kamera memerlukan HTTPS atau localhost pada perangkat ini.');
-      if(!window.WebAssembly)throw Error('Browser ini belum mendukung pelacakan marker berbasis WebAssembly.');
-      const [,assets]=await bounded(Promise.all([libraries(),trackingData(this.tags,signal)]),signal,20000,'Aset pemindaian gagal dimuat. Coba lagi.');
+      const assets=await loadTrackingAssets(this.tags,signal);
       assertActive(signal);
       const streamPromise=navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640},height:{ideal:480}}});
       const stream=await bounded(streamPromise,signal,45000,'Waktu izin kamera habis. Izinkan kamera lalu coba lagi.',stopStream);
@@ -127,41 +250,16 @@ export class Scanner {
       this.cleanups.push(()=>stream.removeEventListener('inactive',trackEnded));
       this.video.srcObject=stream;
       await waitVideo(this.video,signal);assertActive(signal);
-      const AR=window.THREEx;
-      const context=new AR.ArToolkitContext({cameraParametersUrl:assets.cameraData,detectionMode:'mono',patternRatio:.5,maxDetectionRate:30,canvasWidth:SCAN_SIZE,canvasHeight:SCAN_SIZE});
-      // AR.js 3.4.7's context.init has no cancellable promise; clean up late initialization.
-      const init=new Promise(resolve=>context.init(()=>resolve(context)));
-      await bounded(init,signal,15000,'Pelacakan marker gagal disiapkan.',disposeContext);
+      const {context,markerTags}=await openTracker(assets,this.tags,signal,SCAN_SIZE);
       if(signal.aborted){disposeContext(context);return}
-      this.context=context;this.settingUp=true;
-      try{
-        const controller=context.arController;
-        this.markerTags=new Map();
-        // ArMarkerControls registers each pattern with an untracked setInterval and
-        // async network fetch. Load all pattern texts directly via AR.js's controller
-        // before starting detection, preserving the exact files and confidence logic.
-        for(let i=0;i<this.tags.length;i++){
-          const markerId=await controller.loadMarker(assets.patterns[i]+'\n');
-          assertActive(signal);
-          if(!Number.isInteger(markerId)||markerId<0||this.markerTags.has(markerId))throw Error('Pola marker tidak dapat didaftarkan.');
-          controller.trackPatternMarkerId(markerId,1);
-          this.markerTags.set(markerId,this.tags[i]);
-        }
-        this.markerEvent=event=>{
-          const marker=event.data?.marker,tag=this.markerTags.get(marker?.idPatt);
-          if(!tag||!Number.isFinite(marker.cfPatt)||marker.cfPatt<.75)return;
-          const anchor=markerAnchor(marker.pos,this.frameRect);
-          if(!anchor)return;
-          const item={tag,anchor,confidence:marker.cfPatt,area:marker.area};
-          const prev=this.visible.get(tag.id);
-          if(!prev||item.confidence>prev.confidence||(item.confidence===prev.confidence&&item.area>prev.area))this.visible.set(tag.id,item);
-        };
-        controller.addEventListener('getMarker',this.markerEvent);
-      }finally{
-        this.settingUp=false;
-        if(signal.aborted)this.releaseContext();
-      }
-      assertActive(signal);
+      this.context=context;
+      this.markerEvent=event=>{
+        const item=readMarker(event,markerTags,this.frameRect);
+        if(!item)return;
+        const prev=this.visible.get(item.tag.id);
+        if(!prev||item.confidence>prev.confidence||(item.confidence===prev.confidence&&item.area>prev.area))this.visible.set(item.tag.id,item);
+      };
+      context.arController.addEventListener('getMarker',this.markerEvent);
       this.frameCanvas=document.createElement('canvas');this.frameCanvas.width=this.frameCanvas.height=SCAN_SIZE;
       this.frameCtx=this.frameCanvas.getContext('2d',{alpha:false});
       if(!this.frameCtx)throw Error('Canvas kamera tidak tersedia.');
@@ -256,7 +354,7 @@ export class Scanner {
     this.cleanups.forEach(cleanup=>cleanup());this.cleanups=[];
     if(this.stream&&this.video.srcObject===this.stream){this.video.pause();this.video.srcObject=null}
     stopStream(this.stream);this.stream=null;
-    if(!this.settingUp)this.releaseContext();
+    this.releaseContext();
     if(this.frameCanvas){this.frameCanvas.width=0;this.frameCanvas.height=0}
     this.frameCanvas=this.frameCtx=this.captureFrame=null;this.target.reset();
   }
