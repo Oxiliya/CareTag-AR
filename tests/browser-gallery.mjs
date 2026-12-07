@@ -36,14 +36,18 @@ async function photo(page, ids, mimeType = 'image/png', portrait = false) {
   return {name, mimeType, buffer: Buffer.from(encoded, 'base64')};
 }
 
-async function choose(page, button, file) {
+async function openPicker(page, button) {
   const [chooser] = await Promise.all([
     page.waitForEvent('filechooser'),
     page.locator(button).click(),
   ]);
   assert.equal(await chooser.element().getAttribute('id'), 'photoInput');
   assert.equal(chooser.isMultiple(), false);
-  await chooser.setFiles(file);
+  return chooser;
+}
+
+async function choose(page, button, file) {
+  await (await openPicker(page, button)).setFiles(file);
 }
 
 async function expectCard(page, card) {
@@ -111,9 +115,55 @@ try {
   await page.locator('#back').click();
   assert.equal(await page.locator('#home').isVisible(), true);
   assert.equal(await page.evaluate(() => window.cameraRequests), 0);
+
+  const sample = await photo(page, [cards[0].id]);
+  await page.locator('#start').click();
+  await page.locator('#retry').waitFor({state: 'visible'});
+  assert.match(await page.locator('#searchText').innerText(), /izin kamera ditolak/i);
+  await choose(page, '#scannerPhoto', sample);
+  await expectCard(page, cards[0]);
+  assert.equal(await page.evaluate(() => window.cameraRequests), 1);
+  await page.locator('#back').click();
+
+  await page.evaluate(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      window.cameraRequests++;
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 240;
+      const stream = canvas.captureStream();
+      window.testTrack = stream.getVideoTracks()[0];
+      canvas.getContext('2d').fillRect(0, 0, 320, 240);
+      return stream;
+    };
+  });
+  await page.locator('#start').click();
+  await page.waitForFunction(() => document.getElementById('video').srcObject?.active);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', {value: true, configurable: true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  assert.equal(await page.locator('#searchTitle').innerText(), 'Pemindaian dijeda');
+  assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
+  await choose(page, '#scannerPhoto', sample);
+  await expectCard(page, cards[0]);
+  assert.equal(await page.evaluate(() => window.cameraRequests), 2);
+  await page.locator('#back').click();
+
+  await page.locator('#start').click();
+  await page.waitForFunction(() => document.getElementById('video').srcObject?.active);
+  const picker = await openPicker(page, '#scannerPhoto');
+  assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
+  await picker.setFiles([]);
+  assert.equal(await page.locator('#retry').innerText(), 'Lanjutkan pindai');
+  await choose(page, '#scannerPhoto', sample);
+  await expectCard(page, cards[0]);
+  assert.equal(await page.evaluate(() => window.cameraRequests), 3);
   assert.deepEqual(unexpectedRequests, [], 'gallery must process images locally');
   assert.deepEqual(errors, []);
-  console.log('PASS gallery: 6 cards, JPEG/PNG, carousel, same-file rescan, blank/ambiguous/corrupt/empty images, recovery, no camera or uploads');
+  console.log('PASS gallery: six cards, JPEG/PNG, retries, denied/paused/active camera to photo, canceled picker, no uploads or camera restart');
 } finally {
   await browser.close();
 }

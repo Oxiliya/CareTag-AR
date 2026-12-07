@@ -33,3 +33,5 @@ body,.shell{min-height:100vh;min-height:100dvh}.shell{width:100%;padding-bottom:
 .guide-link:hover{background:#edf8f4}
 .guide-link:active{background:#e0f2eb}
 .camera.photo>canvas{object-fit:contain}
+.scanner-actions{padding:0 20px 20px}
+@media(max-width:340px){.scanner-actions{padding-inline:16px}}

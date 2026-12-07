@@ -92,6 +92,9 @@ async function loadCatalog(signal){
   return loaded;
 }
 function choosePhoto(){
+  // Stop the camera before opening the native picker, including on browsers
+  // that keep the page visible while a file is being selected.
+  if(activeStates.has(session.state))pause();
   $('photoInput').click();
 }
 async function openPhoto(file){
@@ -147,7 +150,7 @@ function home(restoreFocus=true){
 function pause(){
   if(!activeStates.has(session.state))return;
   dispose();clearFrame();session.error();
-  paused=true;lockFeedback='';message='Kamera dihentikan saat CareTag tidak terlihat. Tekan Lanjutkan pindai jika Anda siap.';
+  paused=true;lockFeedback='';message='Lanjutkan dengan kamera atau pilih foto kartu CareTag dari galeri.';
   render();
 }
 function lock(){
@@ -195,6 +198,7 @@ function render(){
   if(state==='HOME')return;
   const photo=session.source==='photo';
   const readingPhoto=photo&&!locked;
+  show('scannerGallery',!photo);
   show('photoPanel',readingPhoto);show('camera',!readingPhoto);
   $('camera').classList.toggle('photo',photo);
   show('searchPanel',!photo&&(state==='SEARCHING'||state==='ERROR'));
@@ -256,7 +260,7 @@ function move(dir){
   if(session.index!==old)render();
 }
 for(const id of ['start','retry'])$(id).addEventListener('click',start);
-for(const id of ['choosePhoto','photoRetry'])$(id).addEventListener('click',choosePhoto);
+for(const id of ['choosePhoto','scannerPhoto','photoRetry'])$(id).addEventListener('click',choosePhoto);
 $('rescan').addEventListener('click',()=>session.source==='photo'?choosePhoto():start());
 $('photoInput').addEventListener('change',event=>{
   const input=event.currentTarget;

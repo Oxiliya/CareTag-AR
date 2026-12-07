@@ -7,7 +7,7 @@ Untuk belajar lewat contoh, pindai salah satu kartu CareTag dengan kamera ponsel
 ## Fitur
 
 - **Pindai kartu CareTag.** Kamera mengenali pola hitam putih pada enam kartu yang kami siapkan, dari CT001 sampai CT006. Setelah kartu terdeteksi, ketuk **Kunci CareTag**. Gambar akan tetap di layar, jadi ponsel bisa diturunkan sambil menggeser petunjuk satu per satu.
-- **Pilih dari galeri.** Kalau kartunya sudah tersimpan di ponsel, pilih foto atau tangkapan layarnya dari beranda. Pastikan seluruh pola hitam putih pada satu kartu terlihat. Foto diproses langsung di perangkat, lalu petunjuk perawatannya terbuka.
+- **Pilih dari galeri.** Kalau kartunya sudah tersimpan di ponsel, pilih foto atau tangkapan layarnya dari beranda atau langsung dari layar pemindai. Pilihan ini juga tersedia saat kamera dijeda atau izin kamera ditolak. Pastikan seluruh pola hitam putih pada satu kartu terlihat. Foto diproses langsung di perangkat, lalu petunjuk perawatannya terbuka.
 - **Panduan simbol.** Ada 41 simbol untuk pencucian, pemutihan, pengeringan, penyetrikaan, dan perawatan profesional. Cari dengan kata seperti `setrika` atau `30°C`, atau pilih kategori untuk melihat simbol yang sejenis. Panduan ini bisa dibuka tanpa kamera.
 - **Kartu siap cetak.** Dari beranda, buka **Lihat kartu CareTag untuk dicetak**, pilih kartu dan ukurannya, lalu tekan **Cetak pilihan**. Gunakan skala cetak 100% agar ukurannya sesuai. Untuk mencoba pemindai tanpa mencetak, tampilkan kartu di layar komputer dan pindai dari ponsel.
 
